@@ -15,7 +15,7 @@
 #   source      where it is in the code, at the version named under components: (not shown on the page)
 
 components:
-  firmware: {name: STEPFOC firmware, version: "110 (the driver's firmware, gripper mode)"}
+  firmware: {name: STEPFOC firmware, version: "111 (the driver's firmware, gripper mode)"}
   spectral_bldc: {name: Python library (Spectral-BLDC), version: "1.21"}
   python_api: {name: PAROL6 Python API (parol6), version: "0.9.1"}
 
@@ -212,3 +212,14 @@ issues:
     fixed_in: "110: hold and descend start only when the watchdog runs out in gripper mode"
     since: 2026-11-13
     source: STEPFOC firmware/src/motor_control.cpp:718 (V109)
+
+  - id: KI-16
+    component: firmware
+    summary: While a second gripper calibration ran, the gripper still reported "calibrated" from the first one. A host
+      that waited for the calibrated bit went on while the jaws were moving.
+    workaround: Update the driver to 111. On older firmware wait until the jaws have stopped, not only for the bit.
+    page: 06-operation/how-it-works.md#the-states
+    title: How the gripper works, the states
+    status: fixed
+    fixed_in: "111: the gripper reads not calibrated from the start of a calibration until it has ended well"
+    since: 2026-12-08

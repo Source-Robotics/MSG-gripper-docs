@@ -77,6 +77,9 @@ Until the gripper reports *Calibrated*, send nothing but status polls: a move co
 calibration ends it. The gripper then keeps the calibration it had before, none after a power-up. Calibrate
 again, and the routine starts from the beginning.
 
+From driver firmware 111 the gripper reports *Not calibrated* during every calibration, also when it was calibrated
+before.
+
 !!! success "Check"
     The jaws opened fully, then closed fully, and the gripper reports *Calibrated*: in Motor GUI's panel, as
     `gripper_calibrated` = 1 in Python, or `Gripper calibrated is: 1` from `#Gripinfo`. If not after 24 s:

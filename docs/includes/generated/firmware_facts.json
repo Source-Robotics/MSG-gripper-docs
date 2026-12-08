@@ -400,6 +400,11 @@
     "lengths": [],
     "responds": []
    },
+   "PARAM_OVERCURRENT_MA": {
+    "empty": false,
+    "lengths": [],
+    "responds": []
+   },
    "PARAM_POLE_PAIRS": {
     "empty": false,
     "lengths": [],
@@ -480,6 +485,11 @@
     "lengths": [],
     "responds": []
    },
+   "PARAM_SETPOINT_FORWARD_MS": {
+    "empty": false,
+    "lengths": [],
+    "responds": []
+   },
    "PARAM_SOUND_AXIS": {
     "empty": false,
     "lengths": [],
@@ -491,6 +501,11 @@
     "responds": []
    },
    "PARAM_SOUND_STATE": {
+    "empty": false,
+    "lengths": [],
+    "responds": []
+   },
+   "PARAM_SPEED_CAP": {
     "empty": false,
     "lengths": [],
     "responds": []
@@ -880,7 +895,7 @@
    }
   }
  },
- "commit": "9c9165c08e29",
+ "commit": "3e2c9675ec01",
  "defaults": [
   {
    "comment": "",
@@ -1078,6 +1093,11 @@
    "value": "0"
   },
   {
+   "comment": "ticks/s, the speed limit of torque and PD modes (parameter 101); 0 none",
+   "name": "speed_cap",
+   "value": "0"
+  },
+  {
    "comment": "what the drive is built into: 0 none, 1 SSG-48, 11-33 MSG, 200-254 custom",
    "name": "tool_id",
    "value": "0"
@@ -1146,6 +1166,36 @@
    "comment": "parameter 75: the velocity integral's deadband, ticks (0 = off)",
    "name": "vel_int_deadband",
    "value": "0"
+  },
+  {
+   "comment": "parameter 94: how long the setpoint runs on after a command (0 = off)",
+   "name": "setpoint_forward_ms",
+   "value": "0"
+  },
+  {
+   "comment": "the same in control loops",
+   "name": "setpoint_forward_loops",
+   "value": "0"
+  },
+  {
+   "comment": "control loops since the last CAN position or PD command,",
+   "name": "setpoint_age",
+   "value": "SETPOINT_AGE_NONE"
+  },
+  {
+   "comment": "how far the setpoint ran on in this loop, ticks (0 when it did not)",
+   "name": "setpoint_forward_last",
+   "value": "0"
+  },
+  {
+   "comment": "parameter 96: the current error's threshold, mA (0 = off)",
+   "name": "overcurrent_mA",
+   "value": "0"
+  },
+  {
+   "comment": "its square, which the control loop compares",
+   "name": "overcurrent_mA2",
+   "value": "0.0f"
   },
   {
    "comment": "parameter 81: the sound's voltage at most (batch 22)",
@@ -1243,7 +1293,7 @@
    "value": "0"
   },
   {
-   "comment": "We go past max current",
+   "comment": "The measured current stayed above parameter 96 (from 111; never set before)",
    "name": "Current_error",
    "value": "0"
   },
@@ -1833,7 +1883,7 @@
    "value": "0"
   }
  ],
- "tag": "V110",
+ "tag": "V111",
  "uart": {
   "accepted": [],
   "handlers": [
@@ -2120,8 +2170,8 @@
    {
     "arg": "",
     "comment": "",
-    "kind": "Action",
-    "mode": "idle",
+    "kind": "Get",
+    "mode": "",
     "name": "Calonly",
     "response": ""
    },
@@ -2599,5 +2649,5 @@
    }
   ]
  },
- "version": "110"
+ "version": "111"
 }

@@ -57,7 +57,7 @@ commands:
       - {bytes: "3", bit: 3, name: gripper_temperature_error, type: bit, meaning: "", _shared: true}
       - {bytes: "3", bit: 2, name: gripper_timeout_error, type: bit, meaning: "", _shared: true}
       - {bytes: "3", bit: 1, name: gripper_estop_error, type: bit, meaning: "", _shared: true}
-      - {bytes: "3", bit: 0, name: gripper_calibrated, type: bit, meaning: 1 calibrated, _shared: true}
+      - {bytes: "3", bit: 0, name: gripper_calibrated, type: bit, meaning: "1 calibrated; from firmware 111 it reads 0 while a gripper calibration runs", _shared: true}
   IN_GRIPPER_CALIB:
     name: Send_gripper_calibrate
     group: gripper
@@ -68,7 +68,8 @@ commands:
       meanwhile, since a full gripper command or Send_Clear_Error ends the calibration. With an error active the
       request is dropped: clear first. Each end is read under a light 100 mA push; position 0 is set 32 encoder
       ticks inside the open stop and 255 16 ticks from the closed one. Ends less than 1000 ticks apart leave the
-      gripper uncalibrated. A new request starts the routine from the beginning. The driver's current limit
+      gripper uncalibrated. From firmware 111 the gripper reads "not calibrated" from this frame until the routine has
+      ended well. A new request starts the routine from the beginning. The driver's current limit
       (parameter 16) is not touched.
   # ------------------------------------------------------------ system
   IN_CAN_ID:

@@ -11,6 +11,7 @@ stateDiagram-v2
     NotCalibrated --> Calibrating: Send_gripper_calibrate / #Gripcal
     Calibrating --> Calibrated: both end stops found
     Calibrating --> NotCalibrated: not done in 24 s, a stroke under 1000 ticks, or a full command or a clear
+    Calibrated --> Calibrating: a new calibration
     Calibrated --> Moving: command with activate = 1, action = 1
     Moving --> Holding: object found, or position reached
     Holding --> Moving: a different command
@@ -43,10 +44,14 @@ stateDiagram-v2
 - While it runs, send only empty Send_gripper_data_pack frames, the status poll. A full gripper command,
   Send_Clear_Error or an error ends the calibration. The gripper keeps the calibration it had before; after a
   power-up that is none.
+- From firmware 111 the gripper reports "not calibrated" while it calibrates, also when it was calibrated before. So
+  a host can simply wait for the calibrated bit.
 - A new Send_gripper_calibrate always starts the routine from the beginning, also after one that was cut short.
 - The calibration pushes with its own current. The driver's current limit (`#Ilim`, parameter 16) stays as it
   was.
 - Send_gripper_calibrate has no answer; the calibrated bit of the status turns 1 when the routine is done.
+- On firmware 110 and older the bit keeps the 1 of an earlier calibration while a new one runs
+  ([known issue KI-16](../09-troubleshooting/known-issues.md)). There, wait until the jaws have stopped too.
 
 **Moving**
 
@@ -125,7 +130,7 @@ Every Send_gripper_data_pack is answered with Respond_Gripper_data_pack, 4 bytes
 | Temperature error | the motor's thermistor is above the limit |
 | Timeout error | the driver's CAN watchdog ran out |
 | E-stop error | the E-stop bit was received |
-| Calibrated | the gripper calibration is done |
+| Calibrated | the gripper calibration is done; 0 while one runs |
 
 The answer to a full command is sent before the gripper acts on that command, so it still carries the state from
 before it; the answers to the polls that follow show the move. To follow a move, use the object detection: the

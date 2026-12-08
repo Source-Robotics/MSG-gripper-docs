@@ -77,6 +77,8 @@ def git_show(repo: Path, tag: str, path: str) -> str:
 STRCMP = re.compile(r'strcmp\(\s*command\s*,\s*"(\w+)"\s*\)\s*==\s*0')
 PRINT = re.compile(r'Serialport\.print(?:ln)?\(\s*"([^"]*)"')
 MODE = re.compile(r"Controller_mode\s*=\s*(\d+)")
+# a handler that enters its mode through a function (from firmware 111), and the mode that function sets
+MODE_CALLS = {"Gripper_calibration_begin": 7}
 ASSIGN = re.compile(r"^\s*(?:controller|PID|Gripper|FOC|parser)\.\w+\s*=\s*[^=]", re.M)
 # Controller_mode number -> name, from firmware.modes in versions.yml (the numbering differs between firmwares).
 MODE_NAMES: dict[int, str] = {}
@@ -112,14 +114,15 @@ def uart_handlers(communication_cpp: str) -> list[dict]:
         prints = [p for p in PRINT.findall(block) if p.strip()]
         has_arg = "strlen(argument)" in block
         arg_type = "float" if "atof(argument)" in block else "int" if "atoi(argument)" in block else ""
-        mode = MODE.search(block)
+        found = MODE.search(block)
+        mode = int(found.group(1)) if found else next((n for fn, n in MODE_CALLS.items() if f"{fn}(" in block), None)
         # a handler that changes state is an action: it enters a mode, assigns a variable, or calls a function
         # (Write_config(), Set_Default_config(), Bootloader_ResetIntoBootloader(), ...; prints do not count)
         calls = [c for c in re.findall(r"\b([A-Z]\w+)\s*\(", block) if c not in ("Serialport",)]
-        changes = bool(mode) or bool(ASSIGN.search(block)) or bool(calls)
+        changes = mode is not None or bool(ASSIGN.search(block)) or bool(calls)
         kind = "Set/Get" if has_arg else ("Action" if changes else "Get")
         out.append({"name": m.group(1), "kind": kind, "arg": arg_type if has_arg else "",
-                    "mode": MODE_NAMES.get(int(mode.group(1)), mode.group(1)) if mode else "",
+                    "mode": MODE_NAMES.get(mode, str(mode)) if mode is not None else "",
                     "response": (prints[0].strip() if prints else ""), "comment": " ".join(comments)})
     return out
 
