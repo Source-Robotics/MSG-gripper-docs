@@ -12,7 +12,7 @@ Byte 3 of Respond_Gripper_data_pack, the answer to every gripper command, bits n
 | 3 | `temperature_error` | the thermistor on the motor housing is above the limit |
 | 2 | `timeout_error` | the driver's CAN watchdog ran out |
 | 1 | `estop_error` | the E-stop bit of a command was received |
-| 0 | `calibrated` | the gripper calibration is done |
+| 0 | `calibrated` | the gripper calibration is done; from firmware 111 it reads 0 while one runs |
 
 The Python library's attributes are `gripper_activated`, `gripper_action_status`, `gripper_object_detection`,
 `gripper_temperature_error`, `gripper_timeout_error`, `gripper_estop_error` and `gripper_calibrated`; library
@@ -32,7 +32,7 @@ Send_Respond_State_of_Errors (bits numbered from the most significant).
 | `Vbus_error` | `Vbus error` | 0, 4 | the supply is below 9 V or above `#Vmax` (29 V after `#Default`) |
 | `Driver_error` | `Driver error (undervoltage, thermal shutdown, or overcurrent)` | 0, 3 | the driver stage's fault output is active |
 | `Velocity_error` | `Velocity error` | 0, 2 | the motor speed exceeds the driver's limit |
-| `Current_error` | `Current error` | 0, 1 | never in this firmware; reserved |
+| `Current_error` | `Current error` | 0, 1 | from firmware 111: the motor current stayed above the driver's parameter 96, which is off by default; never before |
 | `ESTOP_error` | `Received ESTOP command` | 0, 0 | Send_ESTOP was received |
 | `Calibrated` (0) | `Not calibrated` | 1, 7 (1 = calibrated) | the driver's motor calibration is missing |
 | `Activated` | — | 1, 6 | the activated flag, not an error |

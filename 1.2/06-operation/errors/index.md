@@ -25,7 +25,7 @@ every CAN frame it sends. The grip is released: an idle stepper holds nothing be
 | Driver E-stop | State_of_Errors, `#Error` | Send_ESTOP was received, or `#Estop` over UART | clear |
 
 A gripper that is not **gripper-calibrated** is not in error: it just refuses moves until Send_gripper_calibrate
-has found the end stops.
+has found the end stops. From firmware 111 it also reads "not calibrated" while it calibrates again.
 
 ## Clearing
 

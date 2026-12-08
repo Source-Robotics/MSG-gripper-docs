@@ -4,6 +4,48 @@ What changed in each release of the STEPFOC firmware the gripper runs, from the 
 repository, up to the release this site describes. Entries about the driver's motion modes do not concern a
 gripper; the gripper mode, the CAN protocol and the bootloader do.
 
+## V111 (2026-12-08)
+
+STEPFOC firmware **V111** — application image for flashing via the Spectral bootloader. **Recommended for everyone: it fixes a bug that could save wrong settings.** It also calibrates over CAN, checks its own calibration, and adds four settings for robots, all off until you switch them on. The [manual](https://docs.source-robotics.com/STEPFOC-docs/) describes it. What a driver keeps after the update: [Upgrading from older firmware](https://docs.source-robotics.com/STEPFOC-docs/latest/07-firmware/upgrading/).
+
+#### Saving
+- **A save now checks what it stored.** In earlier firmware, a save made while the driver was holding a position, as `#Cal` does at its end, could keep part of an old value without any error. After the next start a limit, a gain or the calibration could then be wrong. On the bench 7 of 18 such saves went wrong. With the fix, none of 65 did. If a driver has behaved oddly since a calibration on 109 or 110, calibrate it again after the update.
+
+#### Calibration
+- **`#Cal` checks its own result.** After the encoder table, the motor turns forward and back for about 10 seconds, and the driver corrects its electrical offset until at most 2° electrical are left. If it cannot, nothing is saved and `#Encal state` says so. Keep the shaft free until the calibration has finished, as before.
+- **Calibrate over CAN.** Writing 1001 to parameter 97 does what `#Cal` does, including the save; 1002 does what `#Calonly` does; 0 stops it. Reading 97 gives the progress: 1 to 4 running, 5 done and saved, 6 done and not saved, 10 and above failed. **The motor spins several turns, so only with the shaft free, never on an assembled robot or gripper.** It starts only while the driver is idle, with no error other than "not calibrated", and with gripper mode off.
+- **Check the offset alone:** parameter 98 (1 measures, 2 also corrects, 0 stops). Parameters 99 and 100 give the error found and the error left, in 0.1° electrical. The motor spins here too.
+- **The electrical offset (parameter 61) can be written over CAN,** so a joint can be corrected without taking the robot apart: at most 30° electrical from the saved value, and lost at a restart unless you save it.
+- A CAN watchdog no longer trips during a calibration.
+
+#### Motion
+- **Smoother motion between commands (parameter 94, in ms).** In position and PD modes the driver keeps moving at the commanded speed until the next position arrives, for at most this long. For a controller that sends every 4 ms, use 6. On bare motors with a stiff position loop, the current ripple at the command rate fell from between 11 and 16 mA to under 0.5 mA. The speed sent with each position has to match the motion.
+- **Anti-cogging in PD and torque modes (parameter 95, 0 or 1).** Until now it worked only in speed and position modes.
+- **A speed limit for torque and PD modes (parameter 101, in ticks/s).** Below it nothing changes; beyond it the driver takes the push away and brakes. A motor can pass the limit for a moment before it is caught: this is a help, not a safety function.
+- The anti-cogging current no longer carries a steady error of about 4 mA.
+
+#### Safety
+- **An overcurrent error (parameter 96, in mA).** The driver stops with an error when the motor current stays above this value for 2.5 ms. Set it above the current limit. After it trips the motor no longer holds, so do not use it on a joint that would fall.
+
+#### Grippers
+- **"Calibrated" means calibrated.** An MSG gripper now reports "not calibrated" from the start of a gripper calibration until it has ended well. On 110 a second calibration reported "calibrated" while the jaws were still moving.
+
+#### Compatibility
+- The settings and the motor calibration are kept. The gripper calibration is kept in RAM, as always: calibrate the gripper after the update.
+- 94, 95, 96 and 101 start at 0, which is off. 94 and 96 are not saved: set them after every start. 95 and 101 are saved by Save config.
+- [Python library 1.23](https://github.com/Source-Robotics/Spectral-BLDC-Python/releases/tag/v1.23) and [Motor GUI 0.8.0](https://motorgui.com/) know the new parameters, and both calibrate over CAN. With older ones, use the parameters' numbers (`Send_Parameter(94, 6)` in Python, `#Par 94,6` over UART).
+- Tested for this release on bare 20, 40 and 60 mm stepper motors and an MSG gripper. Not tested: a downgrade to 110.
+
+#### Assets
+- `stepfoc-firmware-V111.bin` — application firmware image (flash at `0x08003000`, target STM32F103CB).
+- `firmware.json` — manifest with version, size, and SHA-256 for download verification by the web flasher.
+
+#### Integrity
+- SHA-256: `4f848a9f2e3d24aba916c38589d9eaaea4254cc55396f84c17e407820ac695ee`
+- Size: 116596 bytes
+
+Built from commit 3e2c967 on `bootloader-version` (`#Info` shows it as `Build: 3E2C967`). Includes bootloader entry support (CAN/UART reset-into-bootloader).
+
 ## V110 (2026-11-13)
 
 STEPFOC firmware **V110** — application image for flashing via the Spectral bootloader. Mostly gripper work: an MSG gripper (a STEPFOC in gripper mode) now ends its moves cleanly and reaches positions 0 and 255 without pressing on its stops. Everything below is described in the manual: [STEPFOC docs](https://docs.source-robotics.com/STEPFOC-docs/); what a driver keeps and what to run after the update: [Upgrading from older firmware](https://docs.source-robotics.com/STEPFOC-docs/latest/07-firmware/upgrading/).

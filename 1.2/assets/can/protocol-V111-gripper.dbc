@@ -1,4 +1,4 @@
-VERSION "MSG gripper V110"
+VERSION "MSG gripper V111"
 
 NS_ :
     CM_
@@ -1563,7 +1563,7 @@ BO_ 1682 Respond_Heartbeat_N13: 0 Driver13
 
 BO_ 1683 Respond_Heartbeat_N13_Fault: 0 Driver13
 
-CM_ "Source commit 9c9165c08e29. Combined clean/fault reply IDs; nodes 0-13. Send_data_pack_1 uses DLC 8. RTR requests and the empty gripper poll have no signal layout.";
+CM_ "Source commit 3e2c9675ec01. Combined clean/fault reply IDs; nodes 0-13. Send_data_pack_1 uses DLC 8. RTR requests and the empty gripper poll have no signal layout.";
 CM_ SG_ 122 Position "0 fully open, 255 fully closed";
 CM_ SG_ 122 Speed "0 slowest, 255 fastest";
 CM_ SG_ 122 Current "current limit of the move in mA, the grip force; clamped by the firmware only at 2800 mA, keep it at or below the stepper's rated current (Force and speed)";
@@ -1579,7 +1579,7 @@ CM_ SG_ 120 gripper_object_detection_raw "bit 5 is the low bit, bit 4 the high b
 CM_ SG_ 120 gripper_temperature_error "";
 CM_ SG_ 120 gripper_timeout_error "";
 CM_ SG_ 120 gripper_estop_error "";
-CM_ SG_ 120 gripper_calibrated "1 calibrated";
+CM_ SG_ 120 gripper_calibrated "1 calibrated; from firmware 111 it reads 0 while a gripper calibration runs";
 CM_ SG_ 121 gripper_position "0 fully open, 255 fully closed";
 CM_ SG_ 121 gripper_current "measured current in mA";
 CM_ SG_ 121 gripper_activated "1 activated";
@@ -1588,7 +1588,7 @@ CM_ SG_ 121 gripper_object_detection_raw "bit 5 is the low bit, bit 4 the high b
 CM_ SG_ 121 gripper_temperature_error "";
 CM_ SG_ 121 gripper_timeout_error "";
 CM_ SG_ 121 gripper_estop_error "";
-CM_ SG_ 121 gripper_calibrated "1 calibrated";
+CM_ SG_ 121 gripper_calibrated "1 calibrated; from firmware 111 it reads 0 while a gripper calibration runs";
 CM_ SG_ 22 ID "0 to 15";
 CM_ SG_ 30 Time "ms; 0 = off";
 CM_ SG_ 30 Action "0 legacy (brake or coast as idle does), 1 hold the position, 2 brake, 3 coast, 4 descend at the fallback current and speed; other values act as 0";
@@ -1642,7 +1642,7 @@ CM_ SG_ 248 gripper_object_detection_raw "bit 5 is the low bit, bit 4 the high b
 CM_ SG_ 248 gripper_temperature_error "";
 CM_ SG_ 248 gripper_timeout_error "";
 CM_ SG_ 248 gripper_estop_error "";
-CM_ SG_ 248 gripper_calibrated "1 calibrated";
+CM_ SG_ 248 gripper_calibrated "1 calibrated; from firmware 111 it reads 0 while a gripper calibration runs";
 CM_ SG_ 249 gripper_position "0 fully open, 255 fully closed";
 CM_ SG_ 249 gripper_current "measured current in mA";
 CM_ SG_ 249 gripper_activated "1 activated";
@@ -1651,7 +1651,7 @@ CM_ SG_ 249 gripper_object_detection_raw "bit 5 is the low bit, bit 4 the high b
 CM_ SG_ 249 gripper_temperature_error "";
 CM_ SG_ 249 gripper_timeout_error "";
 CM_ SG_ 249 gripper_estop_error "";
-CM_ SG_ 249 gripper_calibrated "1 calibrated";
+CM_ SG_ 249 gripper_calibrated "1 calibrated; from firmware 111 it reads 0 while a gripper calibration runs";
 CM_ SG_ 150 ID "0 to 15";
 CM_ SG_ 158 Time "ms; 0 = off";
 CM_ SG_ 158 Action "0 legacy (brake or coast as idle does), 1 hold the position, 2 brake, 3 coast, 4 descend at the fallback current and speed; other values act as 0";
@@ -1705,7 +1705,7 @@ CM_ SG_ 376 gripper_object_detection_raw "bit 5 is the low bit, bit 4 the high b
 CM_ SG_ 376 gripper_temperature_error "";
 CM_ SG_ 376 gripper_timeout_error "";
 CM_ SG_ 376 gripper_estop_error "";
-CM_ SG_ 376 gripper_calibrated "1 calibrated";
+CM_ SG_ 376 gripper_calibrated "1 calibrated; from firmware 111 it reads 0 while a gripper calibration runs";
 CM_ SG_ 377 gripper_position "0 fully open, 255 fully closed";
 CM_ SG_ 377 gripper_current "measured current in mA";
 CM_ SG_ 377 gripper_activated "1 activated";
@@ -1714,7 +1714,7 @@ CM_ SG_ 377 gripper_object_detection_raw "bit 5 is the low bit, bit 4 the high b
 CM_ SG_ 377 gripper_temperature_error "";
 CM_ SG_ 377 gripper_timeout_error "";
 CM_ SG_ 377 gripper_estop_error "";
-CM_ SG_ 377 gripper_calibrated "1 calibrated";
+CM_ SG_ 377 gripper_calibrated "1 calibrated; from firmware 111 it reads 0 while a gripper calibration runs";
 CM_ SG_ 278 ID "0 to 15";
 CM_ SG_ 286 Time "ms; 0 = off";
 CM_ SG_ 286 Action "0 legacy (brake or coast as idle does), 1 hold the position, 2 brake, 3 coast, 4 descend at the fallback current and speed; other values act as 0";
@@ -1768,7 +1768,7 @@ CM_ SG_ 504 gripper_object_detection_raw "bit 5 is the low bit, bit 4 the high b
 CM_ SG_ 504 gripper_temperature_error "";
 CM_ SG_ 504 gripper_timeout_error "";
 CM_ SG_ 504 gripper_estop_error "";
-CM_ SG_ 504 gripper_calibrated "1 calibrated";
+CM_ SG_ 504 gripper_calibrated "1 calibrated; from firmware 111 it reads 0 while a gripper calibration runs";
 CM_ SG_ 505 gripper_position "0 fully open, 255 fully closed";
 CM_ SG_ 505 gripper_current "measured current in mA";
 CM_ SG_ 505 gripper_activated "1 activated";
@@ -1777,7 +1777,7 @@ CM_ SG_ 505 gripper_object_detection_raw "bit 5 is the low bit, bit 4 the high b
 CM_ SG_ 505 gripper_temperature_error "";
 CM_ SG_ 505 gripper_timeout_error "";
 CM_ SG_ 505 gripper_estop_error "";
-CM_ SG_ 505 gripper_calibrated "1 calibrated";
+CM_ SG_ 505 gripper_calibrated "1 calibrated; from firmware 111 it reads 0 while a gripper calibration runs";
 CM_ SG_ 406 ID "0 to 15";
 CM_ SG_ 414 Time "ms; 0 = off";
 CM_ SG_ 414 Action "0 legacy (brake or coast as idle does), 1 hold the position, 2 brake, 3 coast, 4 descend at the fallback current and speed; other values act as 0";
@@ -1831,7 +1831,7 @@ CM_ SG_ 632 gripper_object_detection_raw "bit 5 is the low bit, bit 4 the high b
 CM_ SG_ 632 gripper_temperature_error "";
 CM_ SG_ 632 gripper_timeout_error "";
 CM_ SG_ 632 gripper_estop_error "";
-CM_ SG_ 632 gripper_calibrated "1 calibrated";
+CM_ SG_ 632 gripper_calibrated "1 calibrated; from firmware 111 it reads 0 while a gripper calibration runs";
 CM_ SG_ 633 gripper_position "0 fully open, 255 fully closed";
 CM_ SG_ 633 gripper_current "measured current in mA";
 CM_ SG_ 633 gripper_activated "1 activated";
@@ -1840,7 +1840,7 @@ CM_ SG_ 633 gripper_object_detection_raw "bit 5 is the low bit, bit 4 the high b
 CM_ SG_ 633 gripper_temperature_error "";
 CM_ SG_ 633 gripper_timeout_error "";
 CM_ SG_ 633 gripper_estop_error "";
-CM_ SG_ 633 gripper_calibrated "1 calibrated";
+CM_ SG_ 633 gripper_calibrated "1 calibrated; from firmware 111 it reads 0 while a gripper calibration runs";
 CM_ SG_ 534 ID "0 to 15";
 CM_ SG_ 542 Time "ms; 0 = off";
 CM_ SG_ 542 Action "0 legacy (brake or coast as idle does), 1 hold the position, 2 brake, 3 coast, 4 descend at the fallback current and speed; other values act as 0";
@@ -1894,7 +1894,7 @@ CM_ SG_ 760 gripper_object_detection_raw "bit 5 is the low bit, bit 4 the high b
 CM_ SG_ 760 gripper_temperature_error "";
 CM_ SG_ 760 gripper_timeout_error "";
 CM_ SG_ 760 gripper_estop_error "";
-CM_ SG_ 760 gripper_calibrated "1 calibrated";
+CM_ SG_ 760 gripper_calibrated "1 calibrated; from firmware 111 it reads 0 while a gripper calibration runs";
 CM_ SG_ 761 gripper_position "0 fully open, 255 fully closed";
 CM_ SG_ 761 gripper_current "measured current in mA";
 CM_ SG_ 761 gripper_activated "1 activated";
@@ -1903,7 +1903,7 @@ CM_ SG_ 761 gripper_object_detection_raw "bit 5 is the low bit, bit 4 the high b
 CM_ SG_ 761 gripper_temperature_error "";
 CM_ SG_ 761 gripper_timeout_error "";
 CM_ SG_ 761 gripper_estop_error "";
-CM_ SG_ 761 gripper_calibrated "1 calibrated";
+CM_ SG_ 761 gripper_calibrated "1 calibrated; from firmware 111 it reads 0 while a gripper calibration runs";
 CM_ SG_ 662 ID "0 to 15";
 CM_ SG_ 670 Time "ms; 0 = off";
 CM_ SG_ 670 Action "0 legacy (brake or coast as idle does), 1 hold the position, 2 brake, 3 coast, 4 descend at the fallback current and speed; other values act as 0";
@@ -1957,7 +1957,7 @@ CM_ SG_ 888 gripper_object_detection_raw "bit 5 is the low bit, bit 4 the high b
 CM_ SG_ 888 gripper_temperature_error "";
 CM_ SG_ 888 gripper_timeout_error "";
 CM_ SG_ 888 gripper_estop_error "";
-CM_ SG_ 888 gripper_calibrated "1 calibrated";
+CM_ SG_ 888 gripper_calibrated "1 calibrated; from firmware 111 it reads 0 while a gripper calibration runs";
 CM_ SG_ 889 gripper_position "0 fully open, 255 fully closed";
 CM_ SG_ 889 gripper_current "measured current in mA";
 CM_ SG_ 889 gripper_activated "1 activated";
@@ -1966,7 +1966,7 @@ CM_ SG_ 889 gripper_object_detection_raw "bit 5 is the low bit, bit 4 the high b
 CM_ SG_ 889 gripper_temperature_error "";
 CM_ SG_ 889 gripper_timeout_error "";
 CM_ SG_ 889 gripper_estop_error "";
-CM_ SG_ 889 gripper_calibrated "1 calibrated";
+CM_ SG_ 889 gripper_calibrated "1 calibrated; from firmware 111 it reads 0 while a gripper calibration runs";
 CM_ SG_ 790 ID "0 to 15";
 CM_ SG_ 798 Time "ms; 0 = off";
 CM_ SG_ 798 Action "0 legacy (brake or coast as idle does), 1 hold the position, 2 brake, 3 coast, 4 descend at the fallback current and speed; other values act as 0";
@@ -2020,7 +2020,7 @@ CM_ SG_ 1016 gripper_object_detection_raw "bit 5 is the low bit, bit 4 the high 
 CM_ SG_ 1016 gripper_temperature_error "";
 CM_ SG_ 1016 gripper_timeout_error "";
 CM_ SG_ 1016 gripper_estop_error "";
-CM_ SG_ 1016 gripper_calibrated "1 calibrated";
+CM_ SG_ 1016 gripper_calibrated "1 calibrated; from firmware 111 it reads 0 while a gripper calibration runs";
 CM_ SG_ 1017 gripper_position "0 fully open, 255 fully closed";
 CM_ SG_ 1017 gripper_current "measured current in mA";
 CM_ SG_ 1017 gripper_activated "1 activated";
@@ -2029,7 +2029,7 @@ CM_ SG_ 1017 gripper_object_detection_raw "bit 5 is the low bit, bit 4 the high 
 CM_ SG_ 1017 gripper_temperature_error "";
 CM_ SG_ 1017 gripper_timeout_error "";
 CM_ SG_ 1017 gripper_estop_error "";
-CM_ SG_ 1017 gripper_calibrated "1 calibrated";
+CM_ SG_ 1017 gripper_calibrated "1 calibrated; from firmware 111 it reads 0 while a gripper calibration runs";
 CM_ SG_ 918 ID "0 to 15";
 CM_ SG_ 926 Time "ms; 0 = off";
 CM_ SG_ 926 Action "0 legacy (brake or coast as idle does), 1 hold the position, 2 brake, 3 coast, 4 descend at the fallback current and speed; other values act as 0";
@@ -2083,7 +2083,7 @@ CM_ SG_ 1144 gripper_object_detection_raw "bit 5 is the low bit, bit 4 the high 
 CM_ SG_ 1144 gripper_temperature_error "";
 CM_ SG_ 1144 gripper_timeout_error "";
 CM_ SG_ 1144 gripper_estop_error "";
-CM_ SG_ 1144 gripper_calibrated "1 calibrated";
+CM_ SG_ 1144 gripper_calibrated "1 calibrated; from firmware 111 it reads 0 while a gripper calibration runs";
 CM_ SG_ 1145 gripper_position "0 fully open, 255 fully closed";
 CM_ SG_ 1145 gripper_current "measured current in mA";
 CM_ SG_ 1145 gripper_activated "1 activated";
@@ -2092,7 +2092,7 @@ CM_ SG_ 1145 gripper_object_detection_raw "bit 5 is the low bit, bit 4 the high 
 CM_ SG_ 1145 gripper_temperature_error "";
 CM_ SG_ 1145 gripper_timeout_error "";
 CM_ SG_ 1145 gripper_estop_error "";
-CM_ SG_ 1145 gripper_calibrated "1 calibrated";
+CM_ SG_ 1145 gripper_calibrated "1 calibrated; from firmware 111 it reads 0 while a gripper calibration runs";
 CM_ SG_ 1046 ID "0 to 15";
 CM_ SG_ 1054 Time "ms; 0 = off";
 CM_ SG_ 1054 Action "0 legacy (brake or coast as idle does), 1 hold the position, 2 brake, 3 coast, 4 descend at the fallback current and speed; other values act as 0";
@@ -2146,7 +2146,7 @@ CM_ SG_ 1272 gripper_object_detection_raw "bit 5 is the low bit, bit 4 the high 
 CM_ SG_ 1272 gripper_temperature_error "";
 CM_ SG_ 1272 gripper_timeout_error "";
 CM_ SG_ 1272 gripper_estop_error "";
-CM_ SG_ 1272 gripper_calibrated "1 calibrated";
+CM_ SG_ 1272 gripper_calibrated "1 calibrated; from firmware 111 it reads 0 while a gripper calibration runs";
 CM_ SG_ 1273 gripper_position "0 fully open, 255 fully closed";
 CM_ SG_ 1273 gripper_current "measured current in mA";
 CM_ SG_ 1273 gripper_activated "1 activated";
@@ -2155,7 +2155,7 @@ CM_ SG_ 1273 gripper_object_detection_raw "bit 5 is the low bit, bit 4 the high 
 CM_ SG_ 1273 gripper_temperature_error "";
 CM_ SG_ 1273 gripper_timeout_error "";
 CM_ SG_ 1273 gripper_estop_error "";
-CM_ SG_ 1273 gripper_calibrated "1 calibrated";
+CM_ SG_ 1273 gripper_calibrated "1 calibrated; from firmware 111 it reads 0 while a gripper calibration runs";
 CM_ SG_ 1174 ID "0 to 15";
 CM_ SG_ 1182 Time "ms; 0 = off";
 CM_ SG_ 1182 Action "0 legacy (brake or coast as idle does), 1 hold the position, 2 brake, 3 coast, 4 descend at the fallback current and speed; other values act as 0";
@@ -2209,7 +2209,7 @@ CM_ SG_ 1400 gripper_object_detection_raw "bit 5 is the low bit, bit 4 the high 
 CM_ SG_ 1400 gripper_temperature_error "";
 CM_ SG_ 1400 gripper_timeout_error "";
 CM_ SG_ 1400 gripper_estop_error "";
-CM_ SG_ 1400 gripper_calibrated "1 calibrated";
+CM_ SG_ 1400 gripper_calibrated "1 calibrated; from firmware 111 it reads 0 while a gripper calibration runs";
 CM_ SG_ 1401 gripper_position "0 fully open, 255 fully closed";
 CM_ SG_ 1401 gripper_current "measured current in mA";
 CM_ SG_ 1401 gripper_activated "1 activated";
@@ -2218,7 +2218,7 @@ CM_ SG_ 1401 gripper_object_detection_raw "bit 5 is the low bit, bit 4 the high 
 CM_ SG_ 1401 gripper_temperature_error "";
 CM_ SG_ 1401 gripper_timeout_error "";
 CM_ SG_ 1401 gripper_estop_error "";
-CM_ SG_ 1401 gripper_calibrated "1 calibrated";
+CM_ SG_ 1401 gripper_calibrated "1 calibrated; from firmware 111 it reads 0 while a gripper calibration runs";
 CM_ SG_ 1302 ID "0 to 15";
 CM_ SG_ 1310 Time "ms; 0 = off";
 CM_ SG_ 1310 Action "0 legacy (brake or coast as idle does), 1 hold the position, 2 brake, 3 coast, 4 descend at the fallback current and speed; other values act as 0";
@@ -2272,7 +2272,7 @@ CM_ SG_ 1528 gripper_object_detection_raw "bit 5 is the low bit, bit 4 the high 
 CM_ SG_ 1528 gripper_temperature_error "";
 CM_ SG_ 1528 gripper_timeout_error "";
 CM_ SG_ 1528 gripper_estop_error "";
-CM_ SG_ 1528 gripper_calibrated "1 calibrated";
+CM_ SG_ 1528 gripper_calibrated "1 calibrated; from firmware 111 it reads 0 while a gripper calibration runs";
 CM_ SG_ 1529 gripper_position "0 fully open, 255 fully closed";
 CM_ SG_ 1529 gripper_current "measured current in mA";
 CM_ SG_ 1529 gripper_activated "1 activated";
@@ -2281,7 +2281,7 @@ CM_ SG_ 1529 gripper_object_detection_raw "bit 5 is the low bit, bit 4 the high 
 CM_ SG_ 1529 gripper_temperature_error "";
 CM_ SG_ 1529 gripper_timeout_error "";
 CM_ SG_ 1529 gripper_estop_error "";
-CM_ SG_ 1529 gripper_calibrated "1 calibrated";
+CM_ SG_ 1529 gripper_calibrated "1 calibrated; from firmware 111 it reads 0 while a gripper calibration runs";
 CM_ SG_ 1430 ID "0 to 15";
 CM_ SG_ 1438 Time "ms; 0 = off";
 CM_ SG_ 1438 Action "0 legacy (brake or coast as idle does), 1 hold the position, 2 brake, 3 coast, 4 descend at the fallback current and speed; other values act as 0";
@@ -2335,7 +2335,7 @@ CM_ SG_ 1656 gripper_object_detection_raw "bit 5 is the low bit, bit 4 the high 
 CM_ SG_ 1656 gripper_temperature_error "";
 CM_ SG_ 1656 gripper_timeout_error "";
 CM_ SG_ 1656 gripper_estop_error "";
-CM_ SG_ 1656 gripper_calibrated "1 calibrated";
+CM_ SG_ 1656 gripper_calibrated "1 calibrated; from firmware 111 it reads 0 while a gripper calibration runs";
 CM_ SG_ 1657 gripper_position "0 fully open, 255 fully closed";
 CM_ SG_ 1657 gripper_current "measured current in mA";
 CM_ SG_ 1657 gripper_activated "1 activated";
@@ -2344,7 +2344,7 @@ CM_ SG_ 1657 gripper_object_detection_raw "bit 5 is the low bit, bit 4 the high 
 CM_ SG_ 1657 gripper_temperature_error "";
 CM_ SG_ 1657 gripper_timeout_error "";
 CM_ SG_ 1657 gripper_estop_error "";
-CM_ SG_ 1657 gripper_calibrated "1 calibrated";
+CM_ SG_ 1657 gripper_calibrated "1 calibrated; from firmware 111 it reads 0 while a gripper calibration runs";
 CM_ SG_ 1558 ID "0 to 15";
 CM_ SG_ 1566 Time "ms; 0 = off";
 CM_ SG_ 1566 Action "0 legacy (brake or coast as idle does), 1 hold the position, 2 brake, 3 coast, 4 descend at the fallback current and speed; other values act as 0";
@@ -2398,7 +2398,7 @@ CM_ SG_ 1784 gripper_object_detection_raw "bit 5 is the low bit, bit 4 the high 
 CM_ SG_ 1784 gripper_temperature_error "";
 CM_ SG_ 1784 gripper_timeout_error "";
 CM_ SG_ 1784 gripper_estop_error "";
-CM_ SG_ 1784 gripper_calibrated "1 calibrated";
+CM_ SG_ 1784 gripper_calibrated "1 calibrated; from firmware 111 it reads 0 while a gripper calibration runs";
 CM_ SG_ 1785 gripper_position "0 fully open, 255 fully closed";
 CM_ SG_ 1785 gripper_current "measured current in mA";
 CM_ SG_ 1785 gripper_activated "1 activated";
@@ -2407,7 +2407,7 @@ CM_ SG_ 1785 gripper_object_detection_raw "bit 5 is the low bit, bit 4 the high 
 CM_ SG_ 1785 gripper_temperature_error "";
 CM_ SG_ 1785 gripper_timeout_error "";
 CM_ SG_ 1785 gripper_estop_error "";
-CM_ SG_ 1785 gripper_calibrated "1 calibrated";
+CM_ SG_ 1785 gripper_calibrated "1 calibrated; from firmware 111 it reads 0 while a gripper calibration runs";
 CM_ SG_ 1686 ID "0 to 15";
 CM_ SG_ 1694 Time "ms; 0 = off";
 CM_ SG_ 1694 Action "0 legacy (brake or coast as idle does), 1 hold the position, 2 brake, 3 coast, 4 descend at the fallback current and speed; other values act as 0";

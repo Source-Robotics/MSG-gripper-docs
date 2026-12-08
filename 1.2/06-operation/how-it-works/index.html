@@ -2485,6 +2485,7 @@ page is what it does with them.</p>
     NotCalibrated --&gt; Calibrating: Send_gripper_calibrate / #Gripcal
     Calibrating --&gt; Calibrated: both end stops found
     Calibrating --&gt; NotCalibrated: not done in 24 s, a stroke under 1000 ticks, or a full command or a clear
+    Calibrated --&gt; Calibrating: a new calibration
     Calibrated --&gt; Moving: command with activate = 1, action = 1
     Moving --&gt; Holding: object found, or position reached
     Holding --&gt; Moving: a different command
@@ -2515,10 +2516,14 @@ page is what it does with them.</p>
 <li>While it runs, send only empty Send_gripper_data_pack frames, the status poll. A full gripper command,
   Send_Clear_Error or an error ends the calibration. The gripper keeps the calibration it had before; after a
   power-up that is none.</li>
+<li>From firmware 111 the gripper reports "not calibrated" while it calibrates, also when it was calibrated before. So
+  a host can simply wait for the calibrated bit.</li>
 <li>A new Send_gripper_calibrate always starts the routine from the beginning, also after one that was cut short.</li>
 <li>The calibration pushes with its own current. The driver's current limit (<code>#Ilim</code>, parameter 16) stays as it
   was.</li>
 <li>Send_gripper_calibrate has no answer; the calibrated bit of the status turns 1 when the routine is done.</li>
+<li>On firmware 110 and older the bit keeps the 1 of an earlier calibration while a new one runs
+  (<a href="../../09-troubleshooting/known-issues/">known issue KI-16</a>). There, wait until the jaws have stopped too.</li>
 </ul>
 <p><strong>Moving</strong></p>
 <ul>
@@ -2657,7 +2662,7 @@ starts the move, with the speed and current last set by <code>#Gripvel</code> an
 </tr>
 <tr>
 <td>Calibrated</td>
-<td>the gripper calibration is done</td>
+<td>the gripper calibration is done; 0 while one runs</td>
 </tr>
 </tbody>
 </table>
@@ -2753,7 +2758,7 @@ state.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 13, 2026 22:18:26 UTC">November 13, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 8, 2026 11:20:51 UTC">December 8, 2026</span>
   </span>
 
     

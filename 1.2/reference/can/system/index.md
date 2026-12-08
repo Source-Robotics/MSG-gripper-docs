@@ -115,7 +115,7 @@ gripper:
 | 90 | `#Rstint`: zero the velocity and current integrators on every setpoint command | 0 or 1; 0 on a gripper |
 | 91 | `#Term`: the thermistor measurement | 0 or 1; 1 on a gripper |
 | 92 | `#Gripper`: gripper mode, in force at once; written only while the driver is idle | 0 or 1; 1 on a gripper |
-| 93 | read only: the gripper's stroke between positions 0 and 255, in encoder ticks | 0 until the gripper is calibrated |
+| 93 | read only: the gripper's stroke between positions 0 and 255, in encoder ticks | 0 until the gripper is calibrated, and from firmware 111 while it calibrates |
 
 Parameters 90 to 93 are new in firmware 110, and from 110 Send_Save_config keeps 18 too; it keeps 90 to 92 like
 the other settings. A value outside the range is refused, and the value in force stays.

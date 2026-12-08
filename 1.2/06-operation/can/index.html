@@ -2549,8 +2549,11 @@ gripper does not need, are on the <a href="https://docs.source-robotics.com/STEP
 <li><strong>Clear, then calibrate.</strong> With an error active, the driver drops the calibration request; a clear sent during
   the calibration ends it.</li>
 <li><strong>During the calibration, only empty frames.</strong> A full Send_gripper_data_pack ends the calibration as well, and
-  the gripper keeps the calibration it had before (none after a power-up). Wait for the calibrated bit; the
-  routine gives up after 24 s. A new Send_gripper_calibrate starts it from the beginning.</li>
+  the gripper keeps the calibration it had before (none after a power-up). Wait for the calibrated bit: it
+  reads 0 until the calibration has ended well. The routine gives up after 24 s. A new Send_gripper_calibrate
+  starts it from the beginning.</li>
+<li><strong>On firmware 110 and older,</strong> a second calibration still reads "calibrated" from the first one: wait until the
+  jaws have stopped too.</li>
 <li><strong>The first answer is old.</strong> The answer to a full command is sent before the gripper acts on it. Ignore it.
   The polls after it can be trusted at once: an object is reported only after the jaws have stood still against
   it for 50 ms, so the slow start of a move does not read as one.</li>
@@ -2619,7 +2622,7 @@ arbitration.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 13, 2026 22:18:26 UTC">November 13, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 8, 2026 11:20:51 UTC">December 8, 2026</span>
   </span>
 
     

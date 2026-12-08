@@ -57,8 +57,11 @@ The answer to every frame tells the whole state, so a host never has to ask twic
 - **Clear, then calibrate.** With an error active, the driver drops the calibration request; a clear sent during
   the calibration ends it.
 - **During the calibration, only empty frames.** A full Send_gripper_data_pack ends the calibration as well, and
-  the gripper keeps the calibration it had before (none after a power-up). Wait for the calibrated bit; the
-  routine gives up after 24 s. A new Send_gripper_calibrate starts it from the beginning.
+  the gripper keeps the calibration it had before (none after a power-up). Wait for the calibrated bit: it
+  reads 0 until the calibration has ended well. The routine gives up after 24 s. A new Send_gripper_calibrate
+  starts it from the beginning.
+- **On firmware 110 and older,** a second calibration still reads "calibrated" from the first one: wait until the
+  jaws have stopped too.
 - **The first answer is old.** The answer to a full command is sent before the gripper acts on it. Ignore it.
   The polls after it can be trusted at once: an object is reported only after the jaws have stood still against
   it for 50 ms, so the slow start of a move does not read as one.

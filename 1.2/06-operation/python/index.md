@@ -82,6 +82,10 @@ read 1 or 2.
 While the gripper calibration runs, send only empty frames: a full command or Send_Clear_Error ends the
 calibration, and the gripper keeps the calibration it had before (none after a power-up).
 
+The example waits for the calibrated bit, which reads 0 until the calibration has ended well. That needs driver
+firmware 111. On 110 and older the bit is right only for the first calibration after a power-up: for a later one, wait
+until the jaws have stopped too.
+
 `Send_gripper_data_pack` with all seven arguments sends the move; without arguments it sends the empty status
 poll. `receive_can_messages` returns the raw `python-can` message and the node ID, command ID and error bit from
 the identifier; `UnpackData` fills the gripper attributes:
@@ -93,7 +97,7 @@ the identifier; `UnpackData` fills the gripper attributes:
 | `gripper_activated`, `gripper_action_status` | the activate flag; the action bit of the last command, which stays 1 while the gripper holds |
 | `gripper_object_detection` | 0 moving, 1 object found while closing, 2 object found while opening, 3 at the position |
 | `gripper_temperature_error`, `gripper_timeout_error`, `gripper_estop_error` | the three error bits |
-| `gripper_calibrated` | the gripper calibration is done |
+| `gripper_calibrated` | the gripper calibration is done; 0 while one runs |
 
 !!! note "Object detection in library 1.20 and older"
     Library 1.20 and older assemble `gripper_object_detection` with its two bits swapped relative to the firmware:

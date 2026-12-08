@@ -2247,7 +2247,7 @@
 what to do until they are. The pages that describe each part say the same where it matters; this page collects
 them in one place. Which versions work together is in <a href="../../appendix/compatibility/">Versions and compatibility</a>.</p>
 <h3 id="stepfoc-firmware">STEPFOC firmware<a class="headerlink" href="#stepfoc-firmware" title="Permanent link">&para;</a></h3>
-<p>Seen in: 110 (the driver's firmware, gripper mode).</p>
+<p>Seen in: 111 (the driver's firmware, gripper mode).</p>
 <table>
 <thead>
 <tr>
@@ -2374,6 +2374,12 @@ them in one place. Which versions work together is in <a href="../../appendix/co
 <td>With the watchdog's action set to hold or descend, a watchdog that ran out while the gripper was idle started the hold or the descend later, when the next gripper command arrived, for the whole fallback time.</td>
 <td>110: hold and descend start only when the watchdog runs out in gripper mode</td>
 <td><a href="../../reference/can/system/#send_watchdog">System, Send_Watchdog</a></td>
+</tr>
+<tr>
+<td>KI-16</td>
+<td>While a second gripper calibration ran, the gripper still reported "calibrated" from the first one. A host that waited for the calibrated bit went on while the jaws were moving.</td>
+<td>111: the gripper reads not calibrated from the start of a calibration until it has ended well</td>
+<td><a href="../../06-operation/how-it-works/#the-states">How the gripper works, the states</a></td>
 </tr>
 </tbody>
 </table>

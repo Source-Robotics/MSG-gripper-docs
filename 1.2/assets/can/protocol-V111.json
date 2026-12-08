@@ -1,7 +1,7 @@
 {
   "product": "MSG gripper",
-  "firmware": "V110",
-  "commit": "9c9165c08e29",
+  "firmware": "V111",
+  "commit": "3e2c9675ec01",
   "byte_order": "big-endian",
   "bitrate": 1000000,
   "commands": [
@@ -237,7 +237,7 @@
               "signed": false,
               "float": false,
               "lsb_first": false,
-              "meaning": "1 calibrated"
+              "meaning": "1 calibrated; from firmware 111 it reads 0 while a gripper calibration runs"
             }
           ]
         }
@@ -247,7 +247,7 @@
       "key": "IN_GRIPPER_CALIB",
       "id": 62,
       "name": "Send_gripper_calibrate",
-      "description": "Starts the gripper calibration (the jaws find their end stops). Needed after every power-up. It has no answer: poll with empty Send_gripper_data_pack frames until the calibrated bit is 1, and send nothing else meanwhile, since a full gripper command or Send_Clear_Error ends the calibration. With an error active the request is dropped: clear first. Each end is read under a light 100 mA push; position 0 is set 32 encoder ticks inside the open stop and 255 16 ticks from the closed one. Ends less than 1000 ticks apart leave the gripper uncalibrated. A new request starts the routine from the beginning. The driver's current limit (parameter 16) is not touched.",
+      "description": "Starts the gripper calibration (the jaws find their end stops). Needed after every power-up. It has no answer: poll with empty Send_gripper_data_pack frames until the calibrated bit is 1, and send nothing else meanwhile, since a full gripper command or Send_Clear_Error ends the calibration. With an error active the request is dropped: clear first. Each end is read under a light 100 mA push; position 0 is set 32 encoder ticks inside the open stop and 255 16 ticks from the closed one. Ends less than 1000 ticks apart leave the gripper uncalibrated. From firmware 111 the gripper reads \"not calibrated\" from this frame until the routine has ended well. A new request starts the routine from the beginning. The driver's current limit (parameter 16) is not touched.",
       "forms": [
         {
           "direction": "host",
