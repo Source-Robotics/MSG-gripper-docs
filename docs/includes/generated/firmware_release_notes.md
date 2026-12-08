@@ -2,7 +2,7 @@
 
 ## V111 (2026-12-08)
 
-STEPFOC firmware **V111** — application image for flashing via the Spectral bootloader. **Recommended for everyone: it fixes a bug that could save wrong settings.** It also calibrates over CAN, checks its own calibration, and adds four settings for robots, all off until you switch them on. The [manual](https://docs.source-robotics.com/STEPFOC-docs/) still describes 110; until it is updated, the new parameters are described here. What a driver keeps after the update: [Upgrading from older firmware](https://docs.source-robotics.com/STEPFOC-docs/latest/07-firmware/upgrading/).
+STEPFOC firmware **V111** — application image for flashing via the Spectral bootloader. **Recommended for everyone: it fixes a bug that could save wrong settings.** It also calibrates over CAN, checks its own calibration, and adds four settings for robots, all off until you switch them on. The [manual](https://docs.source-robotics.com/STEPFOC-docs/) describes it. What a driver keeps after the update: [Upgrading from older firmware](https://docs.source-robotics.com/STEPFOC-docs/latest/07-firmware/upgrading/).
 
 #### Saving
 - **A save now checks what it stored.** In earlier firmware, a save made while the driver was holding a position, as `#Cal` does at its end, could keep part of an old value without any error. After the next start a limit, a gain or the calibration could then be wrong. On the bench 7 of 18 such saves went wrong. With the fix, none of 65 did. If a driver has behaved oddly since a calibration on 109 or 110, calibrate it again after the update.
@@ -29,7 +29,7 @@ STEPFOC firmware **V111** — application image for flashing via the Spectral bo
 #### Compatibility
 - The settings and the motor calibration are kept. The gripper calibration is kept in RAM, as always: calibrate the gripper after the update.
 - 94, 95, 96 and 101 start at 0, which is off. 94 and 96 are not saved: set them after every start. 95 and 101 are saved by Save config.
-- Python library 1.22 and Motor GUI 0.7.0 do not know the new parameters by name yet: use their numbers (`Send_Parameter(94, 6)` in Python, `#Par 94,6` over UART).
+- [Python library 1.23](https://github.com/Source-Robotics/Spectral-BLDC-Python/releases/tag/v1.23) and [Motor GUI 0.8.0](https://motorgui.com/) know the new parameters, and both calibrate over CAN. With older ones, use the parameters' numbers (`Send_Parameter(94, 6)` in Python, `#Par 94,6` over UART).
 - Tested for this release on bare 20, 40 and 60 mm stepper motors and an MSG gripper. Not tested: a downgrade to 110.
 
 #### Assets
