@@ -910,7 +910,7 @@
    }
   }
  },
- "commit": "0197e053b39c",
+ "commit": "c7e2a5128be8",
  "defaults": [
   {
    "comment": "",
@@ -1913,11 +1913,6 @@
    "value": "0"
   }
  ],
- "prerelease": {
-  "commit": "0197e053b39c",
-  "firmware_version_in_source": "112",
-  "ref": "0197e05"
- },
  "tag": "V112",
  "uart": {
   "accepted": [],
