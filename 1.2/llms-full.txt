@@ -21,13 +21,13 @@ Full text of every page, in the order of the site's navigation. Source: https://
 
 **MSG gripper release:** 1.2
 
-**Firmware:** STEPFOC 111
+**Firmware:** STEPFOC 112
 
-**Revision:** 2026.F
+**Revision:** 2026.G
 
-**Published:** 2026-12-08
+**Published:** 2026-12-13
 
-**Applies to:** MSG gripper release 1.2 with the STEPFOC driver PCB v1, STEPFOC firmware 111
+**Applies to:** MSG gripper release 1.2 with the STEPFOC driver PCB v1, STEPFOC firmware 112
 
 *Original instructions*
 
@@ -279,7 +279,7 @@ edit it and one to report a problem with it.
 |---|---|---|
 | MSG Gripper Manual | SR-5003 | the MSG compliant AI stepper gripper: safety, technical data, installation, setup, operation over CAN, UART, Python and ROS 2, firmware, the build guide; the gripper's API reference; guides |
 
-A document marked with a firmware release describes MSG gripper release 1.2 running STEPFOC firmware 111. The version selector in the header switches between gripper releases; a new firmware release for the same gripper updates the pages in place. The compatibility table says which firmware, Python library and hardware revisions work together.
+A document marked with a firmware release describes MSG gripper release 1.2 running STEPFOC firmware 112. The version selector in the header switches between gripper releases; a new firmware release for the same gripper updates the pages in place. The compatibility table says which firmware, Python library and hardware revisions work together.
 
 The driver inside the gripper is documented at [https://docs.source-robotics.com/STEPFOC-docs/](https://docs.source-robotics.com/STEPFOC-docs/). The SSG-48 gripper, the MSG's predecessor on the Spectral Micro driver, is at [docs.source-robotics.com/SSG48-gripper-docs](https://docs.source-robotics.com/SSG48-gripper-docs/). The robots the gripper is
 made for: [docs.source-robotics.com/PAROL-docs](https://docs.source-robotics.com/PAROL-docs/) and
@@ -296,6 +296,7 @@ by any of these.
 
 | Revision | Date | Changes |
 |---|---|---|
+| 2026.G | draft | STEPFOC firmware 112: the driver's speed error threshold (parameter 103) and the speed loop's anti-windup (105) also work in gripper mode, the d current that follows the load (104) does not; nothing else changes for the gripper |
 | 2026.F | 2026-12-08 | STEPFOC firmware 111: the gripper reports "not calibrated" from the start of a calibration until it has ended well (KI-16); the faster offset check after `#Cal` in the first run |
 | 2026.E | 2026-11-13 | STEPFOC firmware 110: a move ends cleanly, with a few mA left (KI-11); a soft start; 0 and 255 reached without pressing on the stops, each end read under a light push (KI-12); an object reported after 50 ms of standstill; the gripper pushes with its own current and leaves the driver's limit alone (KI-13); the calibration restarts from the beginning and needs 1000 ticks of stroke (KI-3); brake or coast saved (KI-14); a watchdog that runs out while idle starts no hold (KI-15); parameters 90 to 93; `#Estop` over UART. The MSG 21.5 mm preset's values tuned on firmware 110 (Motor GUI 0.7.0) |
 | 2026.D | 2026-11-10 | STEPFOC firmware 109: the generated CAN and UART reference; the encoder table and the anti-cogging that follow `#Cal` in the first run, and the presets' gains on 109; a poll right after a move no longer cancels it (KI-10); calibration puts the current limit back (KI-5); the gripper's current clamped at 2800 mA. Python library 1.21, which reads the object detection right (KI-6) |
@@ -1849,6 +1850,14 @@ moves and the gripper calibration leave it as it is, so a Send_Save_config or `#
 The temperature of the motor is the other bound: holding an object at a high
 current for minutes heats the windings, and at 75 °C the thermistor stops the gripper.
 
+From firmware 112 the driver's parameter 105, the speed loop's anti-windup, also works in gripper mode, because the
+gripper moves, stops and holds with the driver's speed and position loops. While the jaws push at the move's current
+limit, on an object or on a stop, the speed loop's integral then stops growing.
+
+The grip force is still the current limit. 105 is off by default, and the gripper has not been run with it.
+
+Parameter 104, the driver's d current that follows the load, does nothing in gripper mode.
+
 ## Timing
 
 The driver runs its loops at 6250 Hz; a move command takes effect at the next cycle, and the answer leaves within
@@ -2335,11 +2344,20 @@ every CAN frame it sends. The grip is released: an idle stepper holds nothing be
 | Vbus | State_of_Errors | the supply is below 9 V or above the driver's `#Vmax` limit, 29 V after `#Default` | the supply, the cable |
 | Encoder | State_of_Errors | the driver's encoder does not see its magnet | the magnet on the stepper shaft (a self-built gripper) |
 | Driver | State_of_Errors | the driver stage's own protection tripped: overcurrent, overtemperature | lower the current; check the motor leads |
-| Velocity | State_of_Errors | the motor exceeded the driver's speed limit | unlikely in a gripper; clear |
+| Velocity | State_of_Errors | the motor exceeded the driver's fixed speed limit, or from firmware 112 the driver's parameter 103 when it is set | unlikely in a gripper; with 103 set, see [below](#the-drivers-speed-error-threshold); clear |
 | Driver E-stop | State_of_Errors, `#Error` | Send_ESTOP was received, or `#Estop` over UART | clear |
 
 A gripper that is not **gripper-calibrated** is not in error: it just refuses moves until Send_gripper_calibrate
 has found the end stops. From firmware 111 it also reads "not calibrated" while it calibrates again.
+
+## The driver's speed error threshold
+
+From firmware 112 the driver has a speed error threshold of its own, parameter 103. It is off by default. It also
+watches gripper mode and the gripper calibration, and the jaws move at up to 60,000 encoder ticks per second.
+
+Leave 103 at 0 on a gripper, or set it above that speed. A trip stops the gripper with a velocity error: the driver
+brakes or coasts as the driver's parameter 18 says, and the grip is gone. The [STEPFOC manual](https://docs.source-robotics.com/STEPFOC-docs/latest/06-operation/errors/#a-speed-error-threshold)
+describes it.
 
 ## Clearing
 
@@ -2526,6 +2544,7 @@ flowchart TD
 |---|---|
 | the jaws move to one end and stop; after 24 s the gripper is still not calibrated | the other end is blocked, or the mechanism is too stiff for the calibration's 500 mA: a tight rail, a pinion pressed too hard into the racks, debris in the racks |
 | the jaws jitter and do not travel | a phase of the stepper not connected (self-built), or the stepper not calibrated |
+| the gripper stops with a velocity error during a move or the calibration | the driver's parameter 103 (firmware 112) is below the jaws' speed: set it to 0 or above 60,000 ticks/s ([Errors](https://docs.source-robotics.com/MSG-gripper-docs/1.2/06-operation/errors/#the-drivers-speed-error-threshold)) |
 | *Calibrated* shows while the jaws still move | firmware 110 or older, from the calibration before: update to 111 ([Known issues](https://docs.source-robotics.com/MSG-gripper-docs/1.2/09-troubleshooting/known-issues/), KI-16) |
 | the routine ends within a few seconds, and the gripper is still not calibrated | the jaws travelled less than 1000 encoder ticks between the two ends: something jams them |
 | 255 is not fully closed, or 0 not fully open | something stopped the jaws short of the end during calibration; calibrate again with the stroke free. By design 0 lies 32 encoder ticks inside the open stop and 255 16 ticks from the closed one (about 0.1 and 0.05 mm at each jaw), so that a full open or close does not press on the stop |
@@ -2550,7 +2569,7 @@ gripper without the thermistor on its motor has no such protection.
 ## After a firmware update
 
 The gripper calibration is kept in RAM only: calibrate after an update, as after every power-up. The driver's
-settings and its motor calibration are kept from 109 and 110 to 111.
+settings and its motor calibration are kept from 109, 110 and 111 to 112.
 
 If the gripper does not calibrate or behaves oddly after an update, check the driver's configuration over UART:
 `#Gripper` (gripper mode, 1), `#Term` (the thermistor, 1) and `#Info` (the motor calibration and parameters). A
@@ -2575,7 +2594,7 @@ them in one place. Which versions work together is in [Versions and compatibilit
 
 ### STEPFOC firmware
 
-Seen in: 111 (the driver's firmware, gripper mode).
+Seen in: 112 (the driver's firmware, gripper mode).
 
 | | What happens | What to do | More |
 |---|---|---|---|
@@ -3004,6 +3023,41 @@ What changed in each release of the STEPFOC firmware the gripper runs, from the 
 repository, up to the release this site describes. Entries about the driver's motion modes do not concern a
 gripper; the gripper mode, the CAN protocol and the bootloader do.
 
+## V112 (2026-12-13)
+
+STEPFOC firmware **V112** — application image for flashing via the Spectral bootloader. It adds four settings for robots, all off until you switch them on: an encoder table written by a computer, a speed error that stops a runaway motor, a d current that follows the load, and an anti-windup for the speed loop. It also lets a program restore the voltage limit of older drivers. The [manual](https://docs.source-robotics.com/STEPFOC-docs/) describes it. What a driver keeps after the update: [Upgrading from older firmware](https://docs.source-robotics.com/STEPFOC-docs/latest/07-firmware/upgrading/).
+
+#### Encoder
+- **An encoder table from a computer (parameter 102).** The encoder reads the shaft angle with an error that repeats every turn, and the driver corrects it with a table of 128 entries. Until now only the driver could measure that table. Now a program can write one: the 128 entries into buffer 5, then 1 to parameter 102. The driver checks it first (complete, no entry beyond 30° electrical, at most 4° of the shaft from the lowest to the highest, no mean beyond 2° electrical, no calibration running) and uses it from the next control cycle, in any mode, without a jump. Reading 102 says whose table is in force, or why one was refused. Save config keeps it; parameter 53 switches it off and on; the driver's own measurement replaces it. Taking a table switches the anti-cogging off: identify it again if you use it.
+- **Python library 1.24 measures such a table** from the motor's back-EMF while it turns steadily both ways. On bare 20, 40 and 60 mm steppers it left 0.17 to 0.22° electrical rms, where the driver's own table left 0.9 to 1.2°. **The motor turns for about a minute and a half: keep the shaft free, and never run it on an assembled robot or gripper.** `#Encal state` says when the table came from a computer.
+
+#### Safety
+- **A speed error with a threshold (parameter 103, in ticks/s).** While the driver drives the motor and the speed stays above this value for 1 ms, the driver stops with a speed error and brakes or coasts as parameter 18 says. The motor then no longer holds until the error is cleared. It ends a runaway, it does not prevent one: a bare motor driven hard was up to 30,000 ticks/s (almost two turns a second) past the threshold by the time it tripped. Set it above every speed you use, the calibration's included (its offset check turns the motor at 12,000 to 60,000 ticks/s, picked for the motor), or set it to 0 before you calibrate; do not use it on a joint that would fall. Not in idle. 0 (the default) is off; Save config keeps it.
+- **Plug and unplug the UART adapter only with the supply off, and never during a calibration.** A connector pulled while the motor draws current can let go of its ground pin first and destroy the microcontroller. The manual now says so on its safety and calibration pages.
+
+#### Motion
+- **A d current that follows the load (parameter 104, in mA per A).** The driver adds this much d current for every ampere of q current it asks for, on top of parameter 58: at 200, a push of 2.5 A gets 500 mA. It is meant for a motor that has to hold near its current limit, where a d current that grows with the load steadies the rotor. A d current gives no torque and warms the motor. It follows within about 5 ms and gives way near the voltage limit. 0 (the default) is off; Save config keeps it.
+- **An anti-windup for the speed loop (parameter 105, 0 or 1).** With 1, the speed loop's integral stops growing while the motor is already at its current limit. A motor held off its position at the current limit, by a hand or a collision, then goes less far past its position when it is let go: the integral keeps what it gathered before the limit, but stops adding to it. Motion that never reaches the current limit is unchanged. 0 (the default) is as before; Save config keeps it. On a bare 60 mm stepper, a speed step at the current limit overshot 4.2 to 4.4 % instead of 5.8 to 7.1 %.
+
+#### Fixes
+- **A program can restore the voltage limit of an older driver.** On a driver whose settings were first saved by firmware older than the voltage limit, parameter 17 read -1. The driver treated it as 0 (the supply voltage), but a program that read all settings and wrote them back was refused. 112 reads it as 0. Such a driver also no longer comes out of a calibration with a 6 V limit saved.
+
+#### Compatibility
+- The settings, the motor calibration and the encoder table are kept. The gripper calibration is kept in RAM, as always: calibrate the gripper after the update.
+- 102 to 105 start off. Save config keeps 103, 104, 105 and a table written through 102.
+- [Python library 1.24](https://github.com/Source-Robotics/Spectral-BLDC-Python/releases/tag/v1.24) and [Motor GUI 0.9.0](https://motorgui.com/) know the new parameters; the library also measures the table. With older ones, use the parameters' numbers (`Send_Parameter(103, 50000)` in Python, `#Par 103,50000` over UART).
+- Tested for this release on bare 20, 40 and 60 mm stepper motors, with all of 111's tests run again. Not tested: an MSG gripper on 112 (nothing gripper-specific changed), and a downgrade to 111.
+
+#### Assets
+- `stepfoc-firmware-V112.bin` — application firmware image (flash at `0x08003000`, target STM32F103CB).
+- `firmware.json` — manifest with version, size, and SHA-256 for download verification by the web flasher.
+
+#### Integrity
+- SHA-256: `2444ba24e7d617c2d5a6d84741a9ae6540a30c35b568462282165af951b2d792`
+- Size: 118160 bytes
+
+Built from commit c7e2a51 on `bootloader-version` (`#Info` shows it as `Build: C7E2A51`). Includes bootloader entry support (CAN/UART reset-into-bootloader).
+
 ## V111 (2026-12-08)
 
 STEPFOC firmware **V111** — application image for flashing via the Spectral bootloader. **Recommended for everyone: it fixes a bug that could save wrong settings.** It also calibrates over CAN, checks its own calibration, and adds four settings for robots, all off until you switch them on. The [manual](https://docs.source-robotics.com/STEPFOC-docs/) describes it. What a driver keeps after the update: [Upgrading from older firmware](https://docs.source-robotics.com/STEPFOC-docs/latest/07-firmware/upgrading/).
@@ -3257,6 +3311,7 @@ describes it.
 
 | Firmware (STEPFOC) | Released | Bootloader | MSG gripper | Python library (Spectral-BLDC) | ROS 2 driver | Docs (gripper release) |
 |---|---|---|---|---|---|---|
+| 112 | not released yet | required | V1.2, V1.1 (not run on 112 yet) | 1.22 or newer (the gripper commands are unchanged; 1.24 names parameters 103 to 105) | msg_gripper_ros2 (ROS 2 Humble) | 1.2 |
 | 111 | 2026-12-08 | required | V1.2, V1.1 | 1.22 or newer | msg_gripper_ros2 (ROS 2 Humble) | 1.2 |
 | 110 | 2026-11-13 | required | V1.2, V1.1 | 1.22 or newer (names for parameters 90 to 93; 1.21 reads them by their numbers) | msg_gripper_ros2 (ROS 2 Humble) | 1.2 |
 | 109 | 2026-11-10 | required | V1.2, V1.1 | 1.21 or newer (1.20 swaps object detection 1 and 2) | msg_gripper_ros2 (ROS 2 Humble) | 1.2 |
@@ -3371,7 +3426,7 @@ file, `versions.yml`, so this page changes with them; which versions work togeth
 
 | What | Version | Download | How to install |
 |---|---|---|---|
-| The driver's firmware (STEPFOC), which is the gripper's firmware | [111](https://github.com/Source-Robotics/STEPFOC-stepper-controller/tree/V111) (2026-12-08) | the image `stepfoc-firmware-V<number>.bin` and its manifest in the [releases](https://github.com/Source-Robotics/STEPFOC-stepper-controller/releases); the source at the tag, [STEPFOC firmware](https://github.com/Source-Robotics/STEPFOC-stepper-controller/tree/V111/STEPFOC%20firmware) | [Firmware](https://docs.source-robotics.com/MSG-gripper-docs/1.2/08-firmware/) |
+| The driver's firmware (STEPFOC), which is the gripper's firmware | [112](https://github.com/Source-Robotics/STEPFOC-stepper-controller/tree/V112) (2026-12-13) | the image `stepfoc-firmware-V<number>.bin` and its manifest in the [releases](https://github.com/Source-Robotics/STEPFOC-stepper-controller/releases); the source at the tag, [STEPFOC firmware](https://github.com/Source-Robotics/STEPFOC-stepper-controller/tree/V112/STEPFOC%20firmware) | [Firmware](https://docs.source-robotics.com/MSG-gripper-docs/1.2/08-firmware/) |
 | Bootloader and its host tool, `host_tools/bl_flash.py` | | [stm32f103c-bootloader](https://github.com/Source-Robotics/stm32f103c-bootloader) | [Firmware: updating](https://docs.source-robotics.com/MSG-gripper-docs/1.2/08-firmware/#updating) |
 | Motor GUI, the browser tool for the driver and the gripper | runs in the browser, always the latest | [motorgui.com](https://motorgui.com/) | [Motor GUI](https://docs.source-robotics.com/MSG-gripper-docs/1.2/05-setup/motor-gui/) |
 | Python library (`Spectral-BLDC`) | the one in [Versions and compatibility](https://docs.source-robotics.com/MSG-gripper-docs/1.2/appendix/compatibility/) | [Spectral-BLDC-Python](https://github.com/Source-Robotics/Spectral-BLDC-Python), `pip install Spectral-BLDC` | [With Python](https://docs.source-robotics.com/MSG-gripper-docs/1.2/06-operation/python/) |
@@ -3445,7 +3500,7 @@ run in your browser; the tool does not connect to an adapter or send commands to
 
 ## Downloads
 
-[Command definitions (JSON)](https://docs.source-robotics.com/MSG-gripper-docs/1.2/assets/can/protocol-V111.json) · [Gripper DBC](https://docs.source-robotics.com/MSG-gripper-docs/1.2/assets/can/protocol-V111-gripper.dbc)
+[Command definitions (JSON)](https://docs.source-robotics.com/MSG-gripper-docs/1.2/assets/can/protocol-V112.json) · [Gripper DBC](https://docs.source-robotics.com/MSG-gripper-docs/1.2/assets/can/protocol-V112-gripper.dbc)
 
 The JSON includes the firmware tag, source commit, message IDs, every documented layout and its bit order.
 The DBC files cover **nodes 0 to 13**, with both the clean and fault-bit identifiers of driver replies.
@@ -3467,7 +3522,7 @@ current 300 mA, activate and action set, E-stop and release direction clear. The
 encoding; the device's current and motion limits still apply. Select another message above the fields to build
 one of its documented forms. To inspect a reply, enter its identifier and data bytes below.
 
-<div class="can-tool" data-schema="../../assets/can/protocol-V111.json" markdown="0">
+<div class="can-tool" data-schema="../../assets/can/protocol-V112.json" markdown="0">
   <p class="can-tool__status" role="status">Loading the firmware's command definitions…</p>
   <fieldset><legend>Build a frame</legend>
     <label for="ct-node">Node ID (0–13)</label><input id="ct-node" name="node" type="number" min="0" max="13" step="1" value="0">
@@ -3743,6 +3798,11 @@ gripper:
 | 91 | `#Term`: the thermistor measurement | 0 or 1; 1 on a gripper |
 | 92 | `#Gripper`: gripper mode, in force at once; written only while the driver is idle | 0 or 1; 1 on a gripper |
 | 93 | read only: the gripper's stroke between positions 0 and 255, in encoder ticks | 0 until the gripper is calibrated, and from firmware 111 while it calibrates |
+| 103 | from firmware 112: the driver's speed error threshold in ticks/s; it watches gripper mode and the gripper calibration too ([Errors](https://docs.source-robotics.com/MSG-gripper-docs/1.2/06-operation/errors/#the-drivers-speed-error-threshold)) | 0 (off, the default) or 2000 to 2,000,000; on a gripper 0 or above 60,000 |
+| 105 | from firmware 112: the speed loop's anti-windup; it works in gripper mode too ([How the gripper works](https://docs.source-robotics.com/MSG-gripper-docs/1.2/06-operation/how-it-works/#what-the-current-limit-does)) | 0 (off, the default) or 1 |
+
+Parameters 103 and 105 are new in firmware 112, and Send_Save_config keeps them. Parameter 104 of the same release,
+a d current that follows the load, does nothing in gripper mode.
 
 Parameters 90 to 93 are new in firmware 110, and from 110 Send_Save_config keeps 18 too; it keeps 90 to 92 like
 the other settings. A value outside the range is refused, and the value in force stays.
@@ -3843,8 +3903,8 @@ Asks for every error flag and the calibrated, activated and watchdog states.
 | 0 | 5 | encoder_error | bit | magnet not detected or misaligned |
 | 0 | 4 | vbus_error | bit | supply voltage outside the limits |
 | 0 | 3 | driver_error | bit | the MOSFET driver reports undervoltage, thermal shutdown or overcurrent |
-| 0 | 2 | velocity_error | bit | speed over the limit |
-| 0 | 1 | current_error | bit | reserved; never set by this firmware |
+| 0 | 2 | velocity_error | bit | speed over the driver's fixed limit; from firmware 112 also over its parameter 103 for 1 ms (off by default) |
+| 0 | 1 | current_error | bit | from firmware 111: the motor current stayed above the driver's parameter 96 (off by default); never set before |
 | 0 | 0 | estop_error | bit | Send_ESTOP was received |
 | 1 | 7 | calibrated | bit | the motor is calibrated |
 | 1 | 6 | activated | bit | the controller is activated |
@@ -4046,7 +4106,7 @@ Send_Respond_State_of_Errors (bits numbered from the most significant).
 | `encoder_error` | `Encoder error` | 0, 5 | the driver's encoder does not see its magnet |
 | `Vbus_error` | `Vbus error` | 0, 4 | the supply is below 9 V or above `#Vmax` (29 V after `#Default`) |
 | `Driver_error` | `Driver error (undervoltage, thermal shutdown, or overcurrent)` | 0, 3 | the driver stage's fault output is active |
-| `Velocity_error` | `Velocity error` | 0, 2 | the motor speed exceeds the driver's limit |
+| `Velocity_error` | `Velocity error` | 0, 2 | the motor speed exceeds the driver's fixed limit; from firmware 112 also: it stayed above the driver's parameter 103 for 1 ms (0 = off, the default) |
 | `Current_error` | `Current error` | 0, 1 | from firmware 111: the motor current stayed above the driver's parameter 96, which is off by default; never before |
 | `ESTOP_error` | `Received ESTOP command` | 0, 0 | Send_ESTOP was received |
 | `Calibrated` (0) | `Not calibrated` | 1, 7 (1 = calibrated) | the driver's motor calibration is missing |

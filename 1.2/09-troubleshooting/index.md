@@ -40,6 +40,7 @@ flowchart TD
 |---|---|
 | the jaws move to one end and stop; after 24 s the gripper is still not calibrated | the other end is blocked, or the mechanism is too stiff for the calibration's 500 mA: a tight rail, a pinion pressed too hard into the racks, debris in the racks |
 | the jaws jitter and do not travel | a phase of the stepper not connected (self-built), or the stepper not calibrated |
+| the gripper stops with a velocity error during a move or the calibration | the driver's parameter 103 (firmware 112) is below the jaws' speed: set it to 0 or above 60,000 ticks/s ([Errors](https://docs.source-robotics.com/MSG-gripper-docs/1.2/06-operation/errors/#the-drivers-speed-error-threshold)) |
 | *Calibrated* shows while the jaws still move | firmware 110 or older, from the calibration before: update to 111 ([Known issues](https://docs.source-robotics.com/MSG-gripper-docs/1.2/09-troubleshooting/known-issues/), KI-16) |
 | the routine ends within a few seconds, and the gripper is still not calibrated | the jaws travelled less than 1000 encoder ticks between the two ends: something jams them |
 | 255 is not fully closed, or 0 not fully open | something stopped the jaws short of the end during calibration; calibrate again with the stroke free. By design 0 lies 32 encoder ticks inside the open stop and 255 16 ticks from the closed one (about 0.1 and 0.05 mm at each jaw), so that a full open or close does not press on the stop |
@@ -64,7 +65,7 @@ gripper without the thermistor on its motor has no such protection.
 ## After a firmware update
 
 The gripper calibration is kept in RAM only: calibrate after an update, as after every power-up. The driver's
-settings and its motor calibration are kept from 109 and 110 to 111.
+settings and its motor calibration are kept from 109, 110 and 111 to 112.
 
 If the gripper does not calibrate or behaves oddly after an update, check the driver's configuration over UART:
 `#Gripper` (gripper mode, 1), `#Term` (the thermistor, 1) and `#Info` (the motor calibration and parameters). A

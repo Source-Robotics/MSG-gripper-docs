@@ -1,7 +1,7 @@
 {
   "product": "MSG gripper",
-  "firmware": "V111",
-  "commit": "3e2c9675ec01",
+  "firmware": "V112",
+  "commit": "c7e2a5128be8",
   "byte_order": "big-endian",
   "bitrate": 1000000,
   "commands": [
@@ -677,7 +677,7 @@
               "signed": false,
               "float": false,
               "lsb_first": false,
-              "meaning": "speed over the limit"
+              "meaning": "speed over the driver's fixed limit; from firmware 112 also over its parameter 103 for 1 ms (off by default)"
             },
             {
               "name": "current_error",
@@ -690,7 +690,7 @@
               "signed": false,
               "float": false,
               "lsb_first": false,
-              "meaning": "reserved; never set by this firmware"
+              "meaning": "from firmware 111: the motor current stayed above the driver's parameter 96 (off by default); never set before"
             },
             {
               "name": "estop_error",

@@ -6,7 +6,7 @@ them in one place. Which versions work together is in [Versions and compatibilit
 
 ### STEPFOC firmware
 
-Seen in: 111 (the driver's firmware, gripper mode).
+Seen in: 112 (the driver's firmware, gripper mode).
 
 | | What happens | What to do | More |
 |---|---|---|---|

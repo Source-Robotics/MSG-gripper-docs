@@ -194,6 +194,14 @@ moves and the gripper calibration leave it as it is, so a Send_Save_config or `#
 The temperature of the motor is the other bound: holding an object at a high
 current for minutes heats the windings, and at 75 °C the thermistor stops the gripper.
 
+From firmware 112 the driver's parameter 105, the speed loop's anti-windup, also works in gripper mode, because the
+gripper moves, stops and holds with the driver's speed and position loops. While the jaws push at the move's current
+limit, on an object or on a stop, the speed loop's integral then stops growing.
+
+The grip force is still the current limit. 105 is off by default, and the gripper has not been run with it.
+
+Parameter 104, the driver's d current that follows the load, does nothing in gripper mode.
+
 ## Timing
 
 The driver runs its loops at 6250 Hz; a move command takes effect at the next cycle, and the answer leaves within

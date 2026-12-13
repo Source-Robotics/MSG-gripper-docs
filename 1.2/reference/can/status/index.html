@@ -1646,14 +1646,14 @@ and the heartbeat the gripper sends on its own when it is set up.</p>
 <td>2</td>
 <td>velocity_error</td>
 <td>bit</td>
-<td>speed over the limit</td>
+<td>speed over the driver's fixed limit; from firmware 112 also over its parameter 103 for 1 ms (off by default)</td>
 </tr>
 <tr>
 <td>0</td>
 <td>1</td>
 <td>current_error</td>
 <td>bit</td>
-<td>reserved; never set by this firmware</td>
+<td>from firmware 111: the motor current stayed above the driver's parameter 96 (off by default); never set before</td>
 </tr>
 <tr>
 <td>0</td>

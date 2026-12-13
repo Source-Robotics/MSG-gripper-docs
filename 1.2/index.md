@@ -8,13 +8,13 @@
 
 **MSG gripper release:** 1.2
 
-**Firmware:** STEPFOC 111
+**Firmware:** STEPFOC 112
 
-**Revision:** 2026.F
+**Revision:** 2026.G
 
-**Published:** 2026-12-08
+**Published:** 2026-12-13
 
-**Applies to:** MSG gripper release 1.2 with the STEPFOC driver PCB v1, STEPFOC firmware 111
+**Applies to:** MSG gripper release 1.2 with the STEPFOC driver PCB v1, STEPFOC firmware 112
 
 *Original instructions*
 

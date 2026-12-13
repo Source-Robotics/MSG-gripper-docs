@@ -2712,6 +2712,11 @@ gives a gentle, slow-starting move.</p>
 moves and the gripper calibration leave it as it is, so a Send_Save_config or <code>#Save</code> stores the limit you set.</p>
 <p>The temperature of the motor is the other bound: holding an object at a high
 current for minutes heats the windings, and at 75 °C the thermistor stops the gripper.</p>
+<p>From firmware 112 the driver's parameter 105, the speed loop's anti-windup, also works in gripper mode, because the
+gripper moves, stops and holds with the driver's speed and position loops. While the jaws push at the move's current
+limit, on an object or on a stop, the speed loop's integral then stops growing.</p>
+<p>The grip force is still the current limit. 105 is off by default, and the gripper has not been run with it.</p>
+<p>Parameter 104, the driver's d current that follows the load, does nothing in gripper mode.</p>
 <h2 id="timing">Timing<a class="headerlink" href="#timing" title="Permanent link">&para;</a></h2>
 <p>The driver runs its loops at 6250 Hz; a move command takes effect at the next cycle, and the answer leaves within
 a millisecond.</p>
@@ -2758,7 +2763,7 @@ state.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 8, 2026 11:20:51 UTC">December 8, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 13, 2026 10:18:17 UTC">December 13, 2026</span>
   </span>
 
     

@@ -84,8 +84,8 @@ Asks for every error flag and the calibrated, activated and watchdog states.
 | 0 | 5 | encoder_error | bit | magnet not detected or misaligned |
 | 0 | 4 | vbus_error | bit | supply voltage outside the limits |
 | 0 | 3 | driver_error | bit | the MOSFET driver reports undervoltage, thermal shutdown or overcurrent |
-| 0 | 2 | velocity_error | bit | speed over the limit |
-| 0 | 1 | current_error | bit | reserved; never set by this firmware |
+| 0 | 2 | velocity_error | bit | speed over the driver's fixed limit; from firmware 112 also over its parameter 103 for 1 ms (off by default) |
+| 0 | 1 | current_error | bit | from firmware 111: the motor current stayed above the driver's parameter 96 (off by default); never set before |
 | 0 | 0 | estop_error | bit | Send_ESTOP was received |
 | 1 | 7 | calibrated | bit | the motor is calibrated |
 | 1 | 6 | activated | bit | the controller is activated |
