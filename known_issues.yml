@@ -15,7 +15,7 @@
 #   source      where it is in the code, at the version named under components: (not shown on the page)
 
 components:
-  firmware: {name: STEPFOC firmware, version: "111 (the driver's firmware, gripper mode)"}
+  firmware: {name: STEPFOC firmware, version: "112 (the driver's firmware, gripper mode)"}
   spectral_bldc: {name: Python library (Spectral-BLDC), version: "1.21"}
   python_api: {name: PAROL6 Python API (parol6), version: "0.9.1"}
 

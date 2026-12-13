@@ -31,7 +31,7 @@ Send_Respond_State_of_Errors (bits numbered from the most significant).
 | `encoder_error` | `Encoder error` | 0, 5 | the driver's encoder does not see its magnet |
 | `Vbus_error` | `Vbus error` | 0, 4 | the supply is below 9 V or above `#Vmax` (29 V after `#Default`) |
 | `Driver_error` | `Driver error (undervoltage, thermal shutdown, or overcurrent)` | 0, 3 | the driver stage's fault output is active |
-| `Velocity_error` | `Velocity error` | 0, 2 | the motor speed exceeds the driver's limit |
+| `Velocity_error` | `Velocity error` | 0, 2 | the motor speed exceeds the driver's fixed limit; from firmware 112 also: it stayed above the driver's parameter 103 for 1 ms (0 = off, the default) |
 | `Current_error` | `Current error` | 0, 1 | from firmware 111: the motor current stayed above the driver's parameter 96, which is off by default; never before |
 | `ESTOP_error` | `Received ESTOP command` | 0, 0 | Send_ESTOP was received |
 | `Calibrated` (0) | `Not calibrated` | 1, 7 (1 = calibrated) | the driver's motor calibration is missing |

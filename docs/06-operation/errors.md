@@ -21,11 +21,20 @@ every CAN frame it sends. The grip is released: an idle stepper holds nothing be
 | Vbus | State_of_Errors | the supply is below 9 V or above the driver's `#Vmax` limit, 29 V after `#Default` | the supply, the cable |
 | Encoder | State_of_Errors | the driver's encoder does not see its magnet | the magnet on the stepper shaft (a self-built gripper) |
 | Driver | State_of_Errors | the driver stage's own protection tripped: overcurrent, overtemperature | lower the current; check the motor leads |
-| Velocity | State_of_Errors | the motor exceeded the driver's speed limit | unlikely in a gripper; clear |
+| Velocity | State_of_Errors | the motor exceeded the driver's fixed speed limit, or from firmware 112 the driver's parameter 103 when it is set | unlikely in a gripper; with 103 set, see [below](#the-drivers-speed-error-threshold); clear |
 | Driver E-stop | State_of_Errors, `#Error` | Send_ESTOP was received, or `#Estop` over UART | clear |
 
 A gripper that is not **gripper-calibrated** is not in error: it just refuses moves until Send_gripper_calibrate
 has found the end stops. From firmware 111 it also reads "not calibrated" while it calibrates again.
+
+## The driver's speed error threshold
+
+From firmware 112 the driver has a speed error threshold of its own, parameter 103. It is off by default. It also
+watches gripper mode and the gripper calibration, and the jaws move at up to 60,000 encoder ticks per second.
+
+Leave 103 at 0 on a gripper, or set it above that speed. A trip stops the gripper with a velocity error: the driver
+brakes or coasts as the driver's parameter 18 says, and the grip is gone. The [STEPFOC manual](https://docs.source-robotics.com/STEPFOC-docs/latest/06-operation/errors/#a-speed-error-threshold)
+describes it.
 
 ## Clearing
 

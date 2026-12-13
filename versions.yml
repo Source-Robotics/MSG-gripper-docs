@@ -21,10 +21,13 @@ product:
 # source at this tag. The gripper has no firmware of its own: it is a STEPFOC stepper driver in gripper mode.
 firmware:
   name: STEPFOC
-  version: "111"
+  version: "112"
   repository: https://github.com/Source-Robotics/STEPFOC-stepper-controller
-  tag: V111
-  released: 2026-12-08
+  tag: V112
+  # PROVISIONAL: V112 is not released yet (the pages are written from commit 0197e05 of the firmware's local
+  # firmware-112 branch, sync_firmware.py --prerelease). Set the release date here on the release day; null shows
+  # the version without a date.
+  released: null
   # The firmware's source folder in that repository, and its Controller_mode numbers with their names (for the
   # "enters mode" column of the UART reference). tools/sync_firmware.py reads both.
   src: STEPFOC firmware/src
@@ -40,9 +43,10 @@ manuals:
   msg:
     number: SR-5003
     title: MSG Gripper Manual
-    revision: 2026.F
-    status: published
-    published: 2026-12-08
+    revision: 2026.G
+    # PROVISIONAL until firmware 112 is released: then status: published and the publication date
+    status: draft
+    published: null
     firmware: true
     applies_to: with the STEPFOC driver PCB v1
     covers: "the MSG compliant AI stepper gripper: safety, technical data, installation, setup, operation over CAN, UART, Python and ROS 2, firmware, the build guide; the gripper's API reference; guides"

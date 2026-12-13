@@ -190,8 +190,8 @@ commands:
       - {bytes: "0", bit: 5, name: encoder_error, type: bit, meaning: magnet not detected or misaligned, _shared: true}
       - {bytes: "0", bit: 4, name: vbus_error, type: bit, meaning: supply voltage outside the limits, _shared: true}
       - {bytes: "0", bit: 3, name: driver_error, type: bit, meaning: "the MOSFET driver reports undervoltage, thermal shutdown or overcurrent", _shared: true}
-      - {bytes: "0", bit: 2, name: velocity_error, type: bit, meaning: speed over the limit, _shared: true}
-      - {bytes: "0", bit: 1, name: current_error, type: bit, meaning: reserved; never set by this firmware, _shared: true}
+      - {bytes: "0", bit: 2, name: velocity_error, type: bit, meaning: "speed over the driver's fixed limit; from firmware 112 also over its parameter 103 for 1 ms (off by default)", _shared: true}
+      - {bytes: "0", bit: 1, name: current_error, type: bit, meaning: "from firmware 111: the motor current stayed above the driver's parameter 96 (off by default); never set before", _shared: true}
       - {bytes: "0", bit: 0, name: estop_error, type: bit, meaning: Send_ESTOP was received, _shared: true}
       - {bytes: "1", bit: 7, name: calibrated, type: bit, meaning: the motor is calibrated}
       - {bytes: "1", bit: 6, name: activated, type: bit, meaning: the controller is activated, _shared: true}
