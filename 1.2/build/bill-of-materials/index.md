@@ -2,7 +2,7 @@
 
 !!! note "This is a copy"
     The original is [BOM.md](https://github.com/Source-Robotics/MSG-compliant-AI-stepper-gripper/blob/main/BOM.md) in the gripper's repository; this page is that file as of
-    2026-11-17 (commit `e2c423a`), with the reference images shown inline. If a link is broken or a part is wrong,
+    2026-12-28 (commit `bc53bc3`), with the reference images shown inline. If a link is broken or a part is wrong,
     [open an issue](https://github.com/Source-Robotics/MSG-compliant-AI-stepper-gripper/issues/new) there, and the fix lands here with the next sync. The shop's
     [starter kit](https://docs.source-robotics.com/MSG-gripper-docs/1.2/build/#kits-and-the-shop) covers the driver and everything its setup needs.
 
@@ -20,11 +20,11 @@ This BOM lists all components required to build the MSG gripper. Quantities are 
 | M3 nut |  | 1 |  |  |
 | M4 | 10 mm | 2 | Screw |  |
 | M3 | 6 mm | 4 | Cheese head screw |  |
-| M3 | 25 mm | 4 | Screw |  |
-| M3 | 8 mm | 6 | Screw |  |
+| M3 | 25 mm | 4 | Screw, holds the stepper cover on the 17HS08-1004S |  |
+| M3 | 8 mm | 17 | Screw (14 without the camera) |  |
 | M2 | 10 mm | 1 | Screw |  |
 | M2 | 4 mm | 8 | Screw |  |
-| M2.5 | 8 mm | 6 | Screw |  |
+| M2.5 | 8 mm | 6 | Countersunk screw |  |
 | M2 | 6 mm | 4 | Screw |  |
 | M3 | 22 mm | 4 | For 17HS08-1004S stepper |  |
 | M3 | 40 mm | 4 | For 17HS16-2004S1 stepper |  |

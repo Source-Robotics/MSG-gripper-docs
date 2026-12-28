@@ -867,8 +867,7 @@
 <p>The shortest program that drives the gripper: it connects through the CANvas adapter, clears the errors,
 calibrates, then closes and opens every three seconds and prints what the gripper answers. It is the example from
 the product repository's README, with a longer wait for the calibration: the README's 4 s is too short for the
-150 and 200 mm rails, and a move command sent while the calibration still runs ends it. <code>pip install
-Spectral-BLDC</code> is the only requirement. Change <code>COM20</code> to your adapter's port (<code>/dev/ttyACM0</code> on Linux) and
+150 and 200 mm rails, and a move command sent while the calibration still runs ends it. <code>pip install Spectral-BLDC</code> is the only requirement. Change <code>COM20</code> to your adapter's port (<code>/dev/ttyACM0</code> on Linux) and
 <code>node_id</code> to the gripper's <abbr title="Controller Area Network, the bus between the robot or the PC and the gripper">CAN</abbr> ID if you changed it from 0.</p>
 <div class="admonition danger">
 <p class="admonition-title">Danger</p>

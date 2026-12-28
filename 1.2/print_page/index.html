@@ -5129,7 +5129,7 @@ is in the shop too.</p></section><section class="print-page" id="build-bill-of-m
 <div class="admonition note">
 <p class="admonition-title">This is a copy</p>
 <p>The original is <a href="https://github.com/Source-Robotics/MSG-compliant-AI-stepper-gripper/blob/main/BOM.md"><abbr title="Bill Of Materials, the list of parts to buy">BOM</abbr>.md</a> in the gripper's repository; this page is that file as of
-2026-11-17 (commit <code>e2c423a</code>), with the reference images shown inline. If a link is broken or a part is wrong,
+2026-12-28 (commit <code>bc53bc3</code>), with the reference images shown inline. If a link is broken or a part is wrong,
 <a href="https://github.com/Source-Robotics/MSG-compliant-AI-stepper-gripper/issues/new">open an issue</a> there, and the fix lands here with the next sync. The shop's
 <a href="#build-kits-and-the-shop">starter kit</a> covers the driver and everything its setup needs.</p>
 </div>
@@ -5177,14 +5177,14 @@ is in the shop too.</p></section><section class="print-page" id="build-bill-of-m
 <td>M3</td>
 <td>25 mm</td>
 <td>4</td>
-<td>Screw</td>
+<td>Screw, holds the stepper cover on the 17HS08-1004S</td>
 <td></td>
 </tr>
 <tr>
 <td>M3</td>
 <td>8 mm</td>
-<td>6</td>
-<td>Screw</td>
+<td>17</td>
+<td>Screw (14 without the camera)</td>
 <td></td>
 </tr>
 <tr>
@@ -5205,7 +5205,7 @@ is in the shop too.</p></section><section class="print-page" id="build-bill-of-m
 <td>M2.5</td>
 <td>8 mm</td>
 <td>6</td>
-<td>Screw</td>
+<td>Countersunk screw</td>
 <td></td>
 </tr>
 <tr>
@@ -7996,8 +7996,7 @@ the <a href="https://docs.source-robotics.com/STEPFOC-docs/latest/guides/">STEPF
 <p>The shortest program that drives the gripper: it connects through the CANvas adapter, clears the errors,
 calibrates, then closes and opens every three seconds and prints what the gripper answers. It is the example from
 the product repository's README, with a longer wait for the calibration: the README's 4 s is too short for the
-150 and 200 mm rails, and a move command sent while the calibration still runs ends it. <code>pip install
-Spectral-BLDC</code> is the only requirement. Change <code>COM20</code> to your adapter's port (<code>/dev/ttyACM0</code> on Linux) and
+150 and 200 mm rails, and a move command sent while the calibration still runs ends it. <code>pip install Spectral-BLDC</code> is the only requirement. Change <code>COM20</code> to your adapter's port (<code>/dev/ttyACM0</code> on Linux) and
 <code>node_id</code> to the gripper's <abbr title="Controller Area Network, the bus between the robot or the PC and the gripper">CAN</abbr> ID if you changed it from 0.</p>
 <div class="admonition danger">
 <p class="admonition-title">Danger</p>
