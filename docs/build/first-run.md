@@ -44,11 +44,15 @@ then enter the stepper's parameters and calibrate:
 The 21.5 mm values are what the driver measures on that motor in the gripper (firmware 110); the 40 mm and 60 mm
 values are not measured on the gripper yet.
 
+For the 21.5 mm stepper (for another stepper take `#R` and `#L` from the table and its current limit from
+[Force and speed](../03-technical-data/force-and-speed.md)):
+
 ```
 #Default
 #PP 50
-#R 1.1
-#L 0.0026
+#R 3.8
+#L 0.0054
+#Ilim 1500
 #Cal
 ```
 
