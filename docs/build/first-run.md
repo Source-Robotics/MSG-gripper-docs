@@ -16,7 +16,7 @@ and the [STEPFOC documentation](https://docs.source-robotics.com/STEPFOC-docs/) 
   UART connector, a terminal at 256000 baud with CR+LF line endings, and 24 V on the driver's power connector.
   [The serial terminal](https://docs.source-robotics.com/STEPFOC-docs/latest/05-setup/terminal/) on the STEPFOC
   site shows the terminal setup.
-- The thermistor from the BOM, soldered to the driver's thermistor connector and fixed to the motor housing
+- The thermistor from the BOM, soldered to the driver's two thermistor pads and fixed to the motor housing
   with thermal cement.
 
 Static electricity damages the driver: touch earthed metal before you handle it, hold it by its edges, and
