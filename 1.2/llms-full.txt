@@ -2407,7 +2407,7 @@ metal: static electricity damages the driver board. Hold the board by its edges.
 
 ## When the motion gets rough, and every few months of regular use
 
-- **Grease.** A little lithium grease on the rail and on the rack and pinion. Remove the four screws that hold
+- **Grease.** A little lithium grease on the rail and on the rack and pinion. Remove the six screws that hold
   the linear rail to reach the mechanism, wipe off the old grease and the dust, grease, refit, and move the jaws
   over the whole stroke by hand before you power up. A grinding noise, a stiff motion or a calibration that
   stops short of an end are the signs that it is due.
@@ -2793,7 +2793,7 @@ Supports where your slicer asks for them; the body prints on its back.
 
 | Variant | Folders in [STEP files](https://github.com/Source-Robotics/MSG-compliant-AI-stepper-gripper/tree/main/STEP%20files) |
 |---|---|
-| every gripper | [`Common parts`](https://github.com/Source-Robotics/MSG-compliant-AI-stepper-gripper/tree/main/STEP%20files/Common%20parts): the coupler plate and ring cover (or `ring_cover-PAROL6`), the camera mount and lid, the jaw blocker, the stepper spacer, the connector lid |
+| every gripper | [`Common parts`](https://github.com/Source-Robotics/MSG-compliant-AI-stepper-gripper/tree/main/STEP%20files/Common%20parts): the ring cover (or `ring_cover-PAROL6`), the camera extension and its lid, the jaw blocker (print two), the connector lid, and `Stepper_spacer_NEMA17` for the 40 mm and 60 mm steppers |
 | your rail | [`Linear rail dependant parts`](https://github.com/Source-Robotics/MSG-compliant-AI-stepper-gripper/tree/main/STEP%20files/Linear%20rail%20dependant%20parts)`/<rail>`: the body and the two jaw carriers |
 | your stepper | [`Stepper dependant parts`](https://github.com/Source-Robotics/MSG-compliant-AI-stepper-gripper/tree/main/STEP%20files/Stepper%20dependant%20parts)`/<stepper>`: the stepper cover, and the spacer for the 21.5 mm stepper |
 | the jaws | [`Gripper jaws attachment`](https://github.com/Source-Robotics/MSG-compliant-AI-stepper-gripper/tree/main/STEP%20files/Gripper%20jaws%20attachment): one of the designs, mirrored for the other side |
@@ -2843,12 +2843,14 @@ Touch earthed metal before you pick up the driver, and hold it by its edges: sta
    describes. The motor calibration turns the stepper several revolutions, which the racks cannot follow, so it
    happens before the pinion meshes.
 2. The brass inserts into the printed parts with a soldering iron.
-3. The rail with its two carriages into the body, the racks onto the carriers.
-4. The stepper, with the pinion on its shaft and the driver on its back, into the body so that the pinion meshes
-   with both racks; the thermistor's leads to the driver.
-5. The driver's power and CAN cables to the M8 connector in its lid; the lid onto the body.
+3. The stepper, with the pinion on its shaft and the driver on its back, into the body, and its four screws in
+   from the rail side. It goes in before the rail: afterwards the racks cover these screws.
+4. The rail with its two carriages and the jaw carriers onto the body, between the two jaw blockers, so that the
+   pinion meshes with both racks.
+5. The driver's power and CAN cables to the M8 connector in the body; the connector lid over it.
 6. The stepper cover over the driver, with the termination switch reachable through its opening.
-7. The coupler plate with the shaft coupler on the back, or `ring_cover-PAROL6` for the PAROL6 wrist.
+7. The shaft coupler onto the coupler plate at the back of the body, then the ring cover, or `ring_cover-PAROL6`
+   for the PAROL6 wrist.
 8. The jaws onto the carriers, the camera into its mount.
 
 !!! success "Check"
@@ -2891,7 +2893,7 @@ and the [STEPFOC documentation](https://docs.source-robotics.com/STEPFOC-docs/) 
   UART connector, a terminal at 256000 baud with CR+LF line endings, and 24 V on the driver's power connector.
   [The serial terminal](https://docs.source-robotics.com/STEPFOC-docs/latest/05-setup/terminal/) on the STEPFOC
   site shows the terminal setup.
-- The thermistor from the BOM, soldered to the driver's thermistor connector and fixed to the motor housing
+- The thermistor from the BOM, soldered to the driver's two thermistor pads and fixed to the motor housing
   with thermal cement.
 
 Static electricity damages the driver: touch earthed metal before you handle it, hold it by its edges, and
@@ -2919,11 +2921,15 @@ then enter the stepper's parameters and calibrate:
 The 21.5 mm values are what the driver measures on that motor in the gripper (firmware 110); the 40 mm and 60 mm
 values are not measured on the gripper yet.
 
+For the 21.5 mm stepper (for another stepper take `#R` and `#L` from the table and its current limit from
+[Force and speed](https://docs.source-robotics.com/MSG-gripper-docs/1.2/03-technical-data/force-and-speed/)):
+
 ```
 #Default
 #PP 50
-#R 1.1
-#L 0.0026
+#R 3.8
+#L 0.0054
+#Ilim 1500
 #Cal
 ```
 

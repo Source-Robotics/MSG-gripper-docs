@@ -15,12 +15,14 @@ Touch earthed metal before you pick up the driver, and hold it by its edges: sta
    describes. The motor calibration turns the stepper several revolutions, which the racks cannot follow, so it
    happens before the pinion meshes.
 2. The brass inserts into the printed parts with a soldering iron.
-3. The rail with its two carriages into the body, the racks onto the carriers.
-4. The stepper, with the pinion on its shaft and the driver on its back, into the body so that the pinion meshes
-   with both racks; the thermistor's leads to the driver.
-5. The driver's power and CAN cables to the M8 connector in its lid; the lid onto the body.
+3. The stepper, with the pinion on its shaft and the driver on its back, into the body, and its four screws in
+   from the rail side. It goes in before the rail: afterwards the racks cover these screws.
+4. The rail with its two carriages and the jaw carriers onto the body, between the two jaw blockers, so that the
+   pinion meshes with both racks.
+5. The driver's power and CAN cables to the M8 connector in the body; the connector lid over it.
 6. The stepper cover over the driver, with the termination switch reachable through its opening.
-7. The coupler plate with the shaft coupler on the back, or `ring_cover-PAROL6` for the PAROL6 wrist.
+7. The shaft coupler onto the coupler plate at the back of the body, then the ring cover, or `ring_cover-PAROL6`
+   for the PAROL6 wrist.
 8. The jaws onto the carriers, the camera into its mount.
 
 !!! success "Check"

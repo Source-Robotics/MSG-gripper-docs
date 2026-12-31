@@ -15,7 +15,7 @@ metal: static electricity damages the driver board. Hold the board by its edges.
 
 ## When the motion gets rough, and every few months of regular use
 
-- **Grease.** A little lithium grease on the rail and on the rack and pinion. Remove the four screws that hold
+- **Grease.** A little lithium grease on the rail and on the rack and pinion. Remove the six screws that hold
   the linear rail to reach the mechanism, wipe off the old grease and the dust, grease, refit, and move the jaws
   over the whole stroke by hand before you power up. A grinding noise, a stiff motion or a calibration that
   stops short of an end are the signs that it is due.

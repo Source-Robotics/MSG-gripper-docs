@@ -4686,7 +4686,7 @@ metal: static electricity damages the driver board. Hold the board by its edges.
 </ul>
 <h2 id="07-maintenance-when-the-motion-gets-rough-and-every-few-months-of-regular-use">When the motion gets rough, and every few months of regular use<a class="headerlink" href="#07-maintenance-when-the-motion-gets-rough-and-every-few-months-of-regular-use" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Grease.</strong> A little lithium grease on the rail and on the rack and pinion. Remove the four screws that hold
+<li><strong>Grease.</strong> A little lithium grease on the rail and on the rack and pinion. Remove the six screws that hold
   the linear rail to reach the mechanism, wipe off the old grease and the dust, grease, refit, and move the jaws
   over the whole stroke by hand before you power up. A grinding noise, a stiff motion or a calibration that
   stops short of an end are the signs that it is due.</li>
@@ -5470,7 +5470,7 @@ Supports where your slicer asks for them; the body prints on its back.</p>
 <tbody>
 <tr>
 <td>every gripper</td>
-<td><a href="https://github.com/Source-Robotics/MSG-compliant-AI-stepper-gripper/tree/main/STEP%20files/Common%20parts"><code>Common parts</code></a>: the coupler plate and ring cover (or <code>ring_cover-PAROL6</code>), the camera mount and lid, the jaw blocker, the stepper spacer, the connector lid</td>
+<td><a href="https://github.com/Source-Robotics/MSG-compliant-AI-stepper-gripper/tree/main/STEP%20files/Common%20parts"><code>Common parts</code></a>: the ring cover (or <code>ring_cover-PAROL6</code>), the camera extension and its lid, the jaw blocker (print two), the connector lid, and <code>Stepper_spacer_NEMA17</code> for the 40 mm and 60 mm steppers</td>
 </tr>
 <tr>
 <td>your rail</td>
@@ -5524,12 +5524,14 @@ start, with the parts in front of you.</p>
    describes. The motor calibration turns the stepper several revolutions, which the racks cannot follow, so it
    happens before the pinion meshes.</li>
 <li>The brass inserts into the printed parts with a soldering iron.</li>
-<li>The rail with its two carriages into the body, the racks onto the carriers.</li>
-<li>The stepper, with the pinion on its shaft and the driver on its back, into the body so that the pinion meshes
-   with both racks; the thermistor's leads to the driver.</li>
-<li>The driver's power and <abbr title="Controller Area Network, the bus between the robot or the PC and the gripper">CAN</abbr> cables to the M8 connector in its lid; the lid onto the body.</li>
+<li>The stepper, with the pinion on its shaft and the driver on its back, into the body, and its four screws in
+   from the rail side. It goes in before the rail: afterwards the racks cover these screws.</li>
+<li>The rail with its two carriages and the jaw carriers onto the body, between the two jaw blockers, so that the
+   pinion meshes with both racks.</li>
+<li>The driver's power and <abbr title="Controller Area Network, the bus between the robot or the PC and the gripper">CAN</abbr> cables to the M8 connector in the body; the connector lid over it.</li>
 <li>The stepper cover over the driver, with the termination switch reachable through its opening.</li>
-<li>The coupler plate with the shaft coupler on the back, or <code>ring_cover-PAROL6</code> for the PAROL6 wrist.</li>
+<li>The shaft coupler onto the coupler plate at the back of the body, then the ring cover, or <code>ring_cover-PAROL6</code>
+   for the PAROL6 wrist.</li>
 <li>The jaws onto the carriers, the camera into its mount.</li>
 </ol>
 <div class="admonition success">
@@ -5560,7 +5562,7 @@ and the <a href="https://docs.source-robotics.com/STEPFOC-docs/">STEPFOC documen
   <abbr title="the serial port of the driver inside the gripper, 3.3 V, 256000 baud">UART</abbr> connector, a terminal at 256000 baud with CR+LF line endings, and 24 V on the driver's power connector.
   <a href="https://docs.source-robotics.com/STEPFOC-docs/latest/05-setup/terminal/">The serial terminal</a> on the STEPFOC
   site shows the terminal setup.</li>
-<li>The thermistor from the <abbr title="Bill Of Materials, the list of parts to buy">BOM</abbr>, soldered to the driver's thermistor connector and fixed to the motor housing
+<li>The thermistor from the <abbr title="Bill Of Materials, the list of parts to buy">BOM</abbr>, soldered to the driver's two thermistor pads and fixed to the motor housing
   with thermal cement.</li>
 </ul>
 <p>Static electricity damages the driver: touch earthed metal before you handle it, hold it by its edges, and
@@ -5606,11 +5608,14 @@ then enter the stepper's parameters and calibrate:</p>
 </table>
 <p>The 21.5 mm values are what the driver measures on that motor in the gripper (firmware 110); the 40 mm and 60 mm
 values are not measured on the gripper yet.</p>
+<p>For the 21.5 mm stepper (for another stepper take <code>#R</code> and <code>#L</code> from the table and its current limit from
+<a href="#03-technical-data-force-and-speed">Force and speed</a>):</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#build-first-run-__codelineno-0-1"></a>#Default
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#build-first-run-__codelineno-0-2"></a>#PP 50
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#build-first-run-__codelineno-0-3"></a>#R 1.1
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#build-first-run-__codelineno-0-4"></a>#L 0.0026
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#build-first-run-__codelineno-0-5"></a>#Cal
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#build-first-run-__codelineno-0-3"></a>#R 3.8
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#build-first-run-__codelineno-0-4"></a>#L 0.0054
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#build-first-run-__codelineno-0-5"></a>#Ilim 1500
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#build-first-run-__codelineno-0-6"></a>#Cal
 </span></code></pre></div>
 <p>The motor turns, the driver prints each step and ends with <code>Calibration success!</code>. To stop it early, send
 <code>#Estop</code>; <code>#Clear</code> then clears the E-stop before the next try.</p>

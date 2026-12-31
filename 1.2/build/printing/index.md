@@ -10,7 +10,7 @@ Supports where your slicer asks for them; the body prints on its back.
 
 | Variant | Folders in [STEP files](https://github.com/Source-Robotics/MSG-compliant-AI-stepper-gripper/tree/main/STEP%20files) |
 |---|---|
-| every gripper | [`Common parts`](https://github.com/Source-Robotics/MSG-compliant-AI-stepper-gripper/tree/main/STEP%20files/Common%20parts): the coupler plate and ring cover (or `ring_cover-PAROL6`), the camera mount and lid, the jaw blocker, the stepper spacer, the connector lid |
+| every gripper | [`Common parts`](https://github.com/Source-Robotics/MSG-compliant-AI-stepper-gripper/tree/main/STEP%20files/Common%20parts): the ring cover (or `ring_cover-PAROL6`), the camera extension and its lid, the jaw blocker (print two), the connector lid, and `Stepper_spacer_NEMA17` for the 40 mm and 60 mm steppers |
 | your rail | [`Linear rail dependant parts`](https://github.com/Source-Robotics/MSG-compliant-AI-stepper-gripper/tree/main/STEP%20files/Linear%20rail%20dependant%20parts)`/<rail>`: the body and the two jaw carriers |
 | your stepper | [`Stepper dependant parts`](https://github.com/Source-Robotics/MSG-compliant-AI-stepper-gripper/tree/main/STEP%20files/Stepper%20dependant%20parts)`/<stepper>`: the stepper cover, and the spacer for the 21.5 mm stepper |
 | the jaws | [`Gripper jaws attachment`](https://github.com/Source-Robotics/MSG-compliant-AI-stepper-gripper/tree/main/STEP%20files/Gripper%20jaws%20attachment): one of the designs, mirrored for the other side |
