@@ -1,7 +1,10 @@
 # Mechanical assembly
 
-The assembly is shown in the repository's video; a PDF manual is in preparation. Watch the video once before you
-start, with the parts in front of you.
+The assembly is shown step by step in the 3D assembly manual, which builds the gripper with the 100 mm rail and the
+21.5 mm stepper, and in the repository's video. Watch the video once before you start, with the parts in front of
+you.
+
+[Open the 3D assembly manual](https://docs.source-robotics.com/assembly/msg/)
 
 <iframe width="100%" height="460" src="https://www.youtube-nocookie.com/embed/EosuDy-heqM" title="MSG gripper assembly" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
