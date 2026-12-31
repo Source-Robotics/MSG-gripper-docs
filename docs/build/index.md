@@ -13,6 +13,10 @@ designed for. This guide is the order to do it in.
     maximum, and the [Safety](../02-safety.md) chapter apply to it as to a bought one. The gripper is in beta:
     expect rough edges in the hardware and the software.
 
+Every step of the build is also shown in 3D, in the browser: turn the model, play a step, tick off the parts.
+
+[Assembly manual in 3D](https://docs.source-robotics.com/assembly/msg/){ .md-button .md-button--primary }
+
 ## The steps
 
 1. Choose a rail length for the stroke and a stepper length for the force: [Variants](../01-overview/variants.md).
